@@ -1,0 +1,1 @@
+autobuild build -A 64 -c ReleaseFS_open --no-configure

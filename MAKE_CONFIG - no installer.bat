@@ -1,0 +1,1 @@
+autobuild configure -A 64 -c ReleaseFS_open -- --chan MyBuild -DLL_TESTS:BOOL=FALSE
