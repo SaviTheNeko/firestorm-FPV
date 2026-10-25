@@ -176,6 +176,17 @@ bool LLHeadRotMotion::onActivate()
 bool LLHeadRotMotion::onUpdate(F32 time, U8* joint_mask)
 {
     LL_PROFILE_ZONE_SCOPED_CATEGORY_AVATAR;
+    if (mCharacter->getAnimationData("AnimatedFPV"))
+    {
+        // Camera follows the skeleton in FPV. Feeding camera look-at back into
+        // the skeleton would double mouse pitch and amplify animated rotation.
+        mTorsoState->setRotation(LLQuaternion::DEFAULT);
+        mNeckState->setRotation(LLQuaternion::DEFAULT);
+        mHeadState->setRotation(LLQuaternion::DEFAULT);
+        mLastHeadRot = LLQuaternion::DEFAULT;
+        return true;
+    }
+
     LLQuaternion    targetHeadRotWorld;
     LLQuaternion    currentRootRotWorld = mRootJoint->getWorldRotation();
     LLQuaternion    currentInvRootRotWorld = ~currentRootRotWorld;

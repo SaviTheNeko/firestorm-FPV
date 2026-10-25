@@ -1232,6 +1232,18 @@ void LLAgentCamera::updateLookAt(const S32 mouse_x, const S32 mouse_y)
 
     if (!isAgentAvatarValid()) return;
 
+    // Keep procedural look-at out of the animated FPV camera transform.
+    // The marker is local to this avatar; remote avatars retain normal look-at.
+    static bool animated_fpv = true;
+    if (cameraMouselook())
+    {
+        gAgentAvatarp->setAnimationData("AnimatedFPV", &animated_fpv);
+    }
+    else
+    {
+        gAgentAvatarp->removeAnimationData("AnimatedFPV");
+    }
+
     LLQuaternion av_inv_rot = ~gAgentAvatarp->mRoot->getWorldRotation();
     LLVector3 root_at = LLVector3::x_axis * gAgentAvatarp->mRoot->getWorldRotation();
 
@@ -1625,6 +1637,26 @@ void LLAgentCamera::updateCamera()
     LLVector3 focus_agent = gAgent.getPosAgentFromGlobal(mFocusGlobal);
     LLVector3 position_agent = gAgent.getPosAgentFromGlobal(camera_pos_global);
 
+    if (cameraMouselook() && isAgentAvatarValid() && gAgentAvatarp->mHeadp)
+    {
+        // Mouse look is relative to the avatar root. Apply the animated head
+        // transform afterwards, including pelvis, torso and neck animation.
+        LLQuaternion mouse_rotation = gAgent.getFrameAgent().getQuaternion();
+        if (gAgentAvatarp->getParent())
+        {
+            LLViewerObject* root_object = (LLViewerObject*)gAgentAvatarp->getRoot();
+            if (!root_object->flagCameraDecoupled())
+            {
+                mouse_rotation *= ((LLViewerObject*)gAgentAvatarp->getParent())->getRenderRotation();
+            }
+        }
+        const LLQuaternion camera_rotation = mouse_rotation *
+            ~gAgentAvatarp->mRoot->getWorldRotation() *
+            gAgentAvatarp->mHeadp->getWorldRotation();
+        mCameraUpVector = LLVector3::z_axis * camera_rotation;
+        focus_agent = position_agent + LLVector3::x_axis * camera_rotation;
+    }
+
     // Try to move the camera
 
     if (!LLViewerCamera::getInstance()->updateCameraLocation(position_agent, mCameraUpVector, focus_agent))
@@ -1650,64 +1682,6 @@ void LLAgentCamera::updateCamera()
     }
     gAgent.setLastPositionGlobal(global_pos);
 
-    if (LLVOAvatar::sVisibleInFirstPerson && isAgentAvatarValid() && !gAgentAvatarp->isSitting() && cameraMouselook())
-    {
-        LLVector3 head_pos = gAgentAvatarp->mHeadp->getWorldPosition() +
-            LLVector3(0.08f, 0.f, 0.05f) * gAgentAvatarp->mHeadp->getWorldRotation() +
-            LLVector3(0.1f, 0.f, 0.f) * gAgentAvatarp->mPelvisp->getWorldRotation();
-        LLVector3 diff = position_agent - head_pos;
-        diff *= ~gAgentAvatarp->mRoot->getWorldRotation();
-
-        LLJoint* torso_joint = gAgentAvatarp->mTorsop;
-        LLJoint* chest_joint = gAgentAvatarp->mChestp;
-        LLVector3 torso_scale = torso_joint->getScale();
-        LLVector3 chest_scale = chest_joint->getScale();
-
-        // shorten avatar skeleton to avoid foot interpenetration
-        // <FS:Ansariel> FIRE-10574: Attachments in mouselook glitching up
-        //if (!gAgentAvatarp->mInAir)
-        //{
-        //  LLVector3 chest_offset = LLVector3(0.f, 0.f, chest_joint->getPosition().mV[VZ]) * torso_joint->getWorldRotation();
-        //  F32 z_compensate = llclamp(-diff.mV[VZ], -0.2f, 1.f);
-        //  F32 scale_factor = llclamp(1.f - ((z_compensate * 0.5f) / chest_offset.mV[VZ]), 0.5f, 1.2f);
-        //  torso_joint->setScale(LLVector3(1.f, 1.f, scale_factor));
-
-        //  LLJoint* neck_joint = gAgentAvatarp->mNeckp;
-        //  LLVector3 neck_offset = LLVector3(0.f, 0.f, neck_joint->getPosition().mV[VZ]) * chest_joint->getWorldRotation();
-        //  scale_factor = llclamp(1.f - ((z_compensate * 0.5f) / neck_offset.mV[VZ]), 0.5f, 1.2f);
-        //  chest_joint->setScale(LLVector3(1.f, 1.f, scale_factor));
-        //  diff.mV[VZ] = 0.f;
-        //}
-        // </FS:Ansariel>
-
-        // SL-315
-        gAgentAvatarp->mPelvisp->setPosition(gAgentAvatarp->mPelvisp->getPosition() + diff);
-
-        gAgentAvatarp->mRoot->updateWorldMatrixChildren();
-
-        for (LLVOAvatar::attachment_map_t::iterator iter = gAgentAvatarp->mAttachmentPoints.begin();
-             iter != gAgentAvatarp->mAttachmentPoints.end(); )
-        {
-            LLVOAvatar::attachment_map_t::iterator curiter = iter++;
-            LLViewerJointAttachment* attachment = curiter->second;
-            for (LLViewerJointAttachment::attachedobjs_vec_t::iterator attachment_iter = attachment->mAttachedObjects.begin();
-                 attachment_iter != attachment->mAttachedObjects.end();
-                 ++attachment_iter)
-            {
-                LLViewerObject *attached_object = attachment_iter->get();
-                if (attached_object && !attached_object->isDead() && attached_object->mDrawable.notNull())
-                {
-                    // clear any existing "early" movements of attachment
-                    attached_object->mDrawable->clearState(LLDrawable::EARLY_MOVE);
-                    gPipeline.updateMoveNormalAsync(attached_object->mDrawable);
-                    attached_object->updateText();
-                }
-            }
-        }
-
-        torso_joint->setScale(torso_scale);
-        chest_joint->setScale(chest_scale);
-    }
 // <FS:Chanayane> Camera roll (from Alchemy)
     //     We have do this at the very end to make sure it takes all previous calculations into
     //     account and then applies our roll on top of it, besides it wouldn't even work otherwise.
@@ -1955,35 +1929,17 @@ LLVector3d LLAgentCamera::calcCameraPositionTargetGlobal(bool *hit_limit)
             return LLVector3d::zero;
         }
 
-        head_offset.clearVec();
-        F32 fixup;
-        if (gAgentAvatarp->hasPelvisFixup(fixup) && !gAgentAvatarp->isSitting())
+        // Use the actual animated mHead joint origin, without eye/height offsets
+        // or ground clamping. Joint world positions are in agent coordinates.
+        if (gAgentAvatarp->mHeadp)
         {
-            head_offset[VZ] -= fixup;
+            if (hit_limit)
+            {
+                *hit_limit = false;
+            }
+            return gAgent.getPosGlobalFromAgent(gAgentAvatarp->mHeadp->getWorldPosition());
         }
-        if (gAgentAvatarp->isSitting())
-        {
-            head_offset.mdV[VZ] += 0.1;
-        }
-
-        if (gAgentAvatarp->isSitting() && gAgentAvatarp->getParent())
-        {
-            gAgentAvatarp->updateHeadOffset();
-            head_offset.mdV[VX] += gAgentAvatarp->mHeadOffset.mV[VX];
-            head_offset.mdV[VY] += gAgentAvatarp->mHeadOffset.mV[VY];
-            head_offset.mdV[VZ] += gAgentAvatarp->mHeadOffset.mV[VZ];
-            const LLMatrix4& mat = ((LLViewerObject*) gAgentAvatarp->getParent())->getRenderMatrix();
-            camera_position_global = gAgent.getPosGlobalFromAgent
-                                ((gAgentAvatarp->getPosition()+
-                                 LLVector3(head_offset)*gAgentAvatarp->getRotation()) * mat);
-        }
-        else
-        {
-            head_offset.mdV[VZ] += gAgentAvatarp->mHeadOffset.mV[VZ];
-            camera_position_global = gAgent.getPosGlobalFromAgent(gAgentAvatarp->getRenderPosition());//frame_center_global;
-            head_offset = head_offset * gAgentAvatarp->getRenderRotation();
-            camera_position_global = camera_position_global + head_offset;
-        }
+        camera_position_global = gAgent.getPosGlobalFromAgent(gAgentAvatarp->getRenderPosition());
     }
     else if (mCameraMode == CAMERA_MODE_THIRD_PERSON && mFocusOnAvatar)
     {
