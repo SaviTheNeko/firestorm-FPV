@@ -1338,6 +1338,7 @@ LLQuaternion LLAgentCamera::getImmersiveFPVMouseRotation() const
 // get_immersive_fpv_rotation()
 // Immersive FPV view rotation. Mouse look is relative to the avatar root; the
 // animated head transform (pelvis, torso and neck animation) is applied on top.
+// With head animation following disabled, the view is the mouse rotation only.
 // When the skeleton already carries the mouse rotation (neck/head driven),
 // the head joint rotation is the view rotation as is.
 // Requires a valid gAgentAvatarp with mHeadp.
@@ -1347,6 +1348,11 @@ static LLQuaternion get_immersive_fpv_rotation()
     if (gAgentAvatarp->mImmersiveFPVHeadDriven)
     {
         return gAgentAvatarp->mHeadp->getWorldRotation();
+    }
+    static LLCachedControl<bool> follow_animation(gSavedSettings, "FSImmersiveFPVFollowAnimation");
+    if (!follow_animation)
+    {
+        return gAgentCamera.getImmersiveFPVMouseRotation();
     }
     return gAgentCamera.getImmersiveFPVMouseRotation() *
         ~gAgentAvatarp->mRoot->getWorldRotation() *

@@ -5944,9 +5944,19 @@ void LLVOAvatar::updateImmersiveFPVHeadRotation()
     mImmersiveFPVNeckBase = neck_rot;
     mImmersiveFPVHeadBase = head_rot;
 
-    // Mouse rotation relative to the avatar root, applied in head-local space.
-    // This makes the head world rotation equal the Immersive FPV view rotation.
-    const LLQuaternion look_rot = gAgentCamera.getImmersiveFPVMouseRotation() * ~mRoot->getWorldRotation();
+    // Rotation applied in head-local space that turns the animated head world
+    // rotation into the Immersive FPV view rotation: the mouse rotation relative
+    // to the avatar root on top of the animation, or the plain mouse rotation
+    // when head animation following is disabled.
+    static LLCachedControl<bool> follow_animation(gSavedSettings, "FSImmersiveFPVFollowAnimation");
+    const LLQuaternion mouse_rot = gAgentCamera.getImmersiveFPVMouseRotation();
+    LLQuaternion look_rot = mouse_rot * ~mRoot->getWorldRotation();
+    if (!follow_animation)
+    {
+        LLJoint* chest = mNeckp->getParent();
+        const LLQuaternion head_world_rot = head_rot * neck_rot * (chest ? chest->getWorldRotation() : mRoot->getWorldRotation());
+        look_rot = mouse_rot * ~head_world_rot;
+    }
 
     // With the neck pivot, the neck takes part of the turn and the head the rest.
     // The total is preserved exactly, so the camera stays in sync with the bones.

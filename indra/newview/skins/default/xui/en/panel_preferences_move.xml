@@ -1053,6 +1053,18 @@
          tool_tip="If enabled, the mouselook camera follows your avatar's animated head (position and rotation). If disabled, the standard mouselook camera is used."
          width="350" />
         <check_box
+         control_name="FSImmersiveFPVFollowAnimation"
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         height="16"
+         label="Follow head animation"
+         layout="topleft"
+         left="40"
+         name="FSImmersiveFPVFollowAnimation"
+         tool_tip="The view tilts and turns with your avatar's animated head. Disable to keep the view controlled by the mouse only (the camera still moves with the head position)."
+         top_pad="8"
+         width="300" />
+        <check_box
          control_name="FSImmersiveFPVAutoEyeOffset"
          enabled_control="FSImmersiveFPV"
          follows="left|top"
@@ -1062,7 +1074,7 @@
          left="40"
          name="FSImmersiveFPVAutoEyeOffset"
          tool_tip="Place the camera between your avatar's eyes. When you look around, the eyes swing around the pivot joint like a real head instead of the camera turning in place."
-         top_pad="8"
+         top_pad="3"
          width="300" />
         <check_box
          control_name="FSImmersiveFPVRotateHead"
