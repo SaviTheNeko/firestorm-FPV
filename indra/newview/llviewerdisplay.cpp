@@ -780,7 +780,16 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
     if (LLViewerCamera::instanceExists())
     {
         LLViewerCamera::getInstance()->setZoomParameters(zoom_factor, subfield);
-        LLViewerCamera::getInstance()->setNear(MIN_NEAR_PLANE);
+        // Immersive FPV may pull the near plane closer so the own head/body
+        // clips later. Lower values reduce depth precision at distance.
+        static LLCachedControl<bool> immersive_fpv(gSavedSettings, "FSImmersiveFPV");
+        static LLCachedControl<F32> fpv_near_clip(gSavedSettings, "FSImmersiveFPVNearClip");
+        F32 near_plane = MIN_NEAR_PLANE;
+        if (immersive_fpv && gAgentCamera.cameraMouselook())
+        {
+            near_plane = llclamp((F32)fpv_near_clip, ABSOLUTE_MIN_NEAR_PLANE, MIN_NEAR_PLANE);
+        }
+        LLViewerCamera::getInstance()->setNear(near_plane);
     }
 
     //////////////////////////

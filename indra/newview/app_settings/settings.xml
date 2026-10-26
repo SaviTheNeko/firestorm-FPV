@@ -23563,6 +23563,17 @@ Change of this parameter will affect the layout of buttons in notification toast
         <key>Value</key>
         <integer>1</integer>
     </map>
+    <key>FSImmersiveFPVNearClip</key>
+    <map>
+        <key>Comment</key>
+        <string>Camera near clip plane distance in metres while in Immersive FPV mouselook (0.01..0.1). Lower values clip the own avatar later but reduce depth precision at distance.</string>
+        <key>Persist</key>
+        <integer>1</integer>
+        <key>Type</key>
+        <string>F32</string>
+        <key>Value</key>
+        <real>0.1</real>
+    </map>
     <key>FSImmersiveFPVOffsetX</key>
     <map>
         <key>Comment</key>

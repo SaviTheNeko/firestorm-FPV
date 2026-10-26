@@ -1154,6 +1154,40 @@
              function="ResetControl"
              parameter="FSImmersiveFPVOffsetZ"/>
         </button>
+        <slider
+         can_edit_text="true"
+         control_name="FSImmersiveFPVNearClip"
+         decimal_digits="3"
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         height="16"
+         increment="0.005"
+         initial_value="0.1"
+         layout="topleft"
+         label="Near clip (m)"
+         label_width="130"
+         left="40"
+         max_val="0.1"
+         min_val="0.01"
+         name="FSImmersiveFPVNearClip"
+         show_text="true"
+         tool_tip="Distance at which nearby geometry (e.g. your own head) stops being drawn in Immersive FPV. Lower values clip later but may cause flickering (z-fighting) on distant surfaces. Default 0.1."
+         top_pad="10"
+         width="305" />
+        <button
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         name="Def_FSImmersiveFPVNearClip"
+         height="17"
+         label="D"
+         layout="topleft"
+         left_pad="3"
+         width="17"
+         tool_tip="Reset to the default value.">
+            <button.commit_callback
+             function="ResetControl"
+             parameter="FSImmersiveFPVNearClip"/>
+        </button>
     </panel>
 </tab_container>
 </panel>

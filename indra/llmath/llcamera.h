@@ -45,6 +45,7 @@ constexpr F32 MAX_FAR_CLIP      = 512.0f;
 
 constexpr F32 MIN_ASPECT_RATIO  = 0.02f;
 constexpr F32 MIN_NEAR_PLANE    = 0.1f;
+constexpr F32 ABSOLUTE_MIN_NEAR_PLANE = 0.01f; // Lowest near plane allowed (Immersive FPV near clip)
 constexpr F32 MIN_FAR_PLANE     = 0.2f;
 
 // Min/Max FOV values for square views. Call getMin/MaxView to get extremes based on current aspect ratio.

@@ -126,6 +126,8 @@
 			<button name="Def_FSImmersiveFPVOffsetY" label="С" tool_tip="Сброс значения по умолчанию." />
 			<slider label="Смещение Z (вверх)" name="FSImmersiveFPVOffsetZ" tool_tip="Смещение камеры Immersive FPV от головы в метрах, относительно поворота головы."/>
 			<button name="Def_FSImmersiveFPVOffsetZ" label="С" tool_tip="Сброс значения по умолчанию." />
+			<slider label="Ближнее отсечение (м)" name="FSImmersiveFPVNearClip" tool_tip="Расстояние, ближе которого геометрия (например, собственная голова) не рисуется в Immersive FPV. Меньшие значения отсекают позже, но могут вызвать мерцание (z-fighting) дальних поверхностей. По умолчанию 0.1."/>
+			<button name="Def_FSImmersiveFPVNearClip" label="С" tool_tip="Сброс значения по умолчанию." />
 		</panel>
 	</tab_container>
 </panel>
