@@ -1064,6 +1064,18 @@
          tool_tip="Place the camera between your avatar's eyes. When you look around, the eyes swing around the pivot joint like a real head instead of the camera turning in place."
          top_pad="8"
          width="300" />
+        <check_box
+         control_name="FSImmersiveFPVRotateHead"
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         height="16"
+         label="Turn head and neck with view"
+         layout="topleft"
+         left="40"
+         name="FSImmersiveFPVRotateHead"
+         tool_tip="Rotate your avatar's neck and head bones as you look around, so hair and head attachments move with the view. Visible only in your own viewer."
+         top_pad="3"
+         width="300" />
         <text
          follows="left|top"
          type="string"
@@ -1084,7 +1096,7 @@
          left_pad="5"
          top_delta="-4"
          name="FSImmersiveFPVPivot"
-         tool_tip="Joint the eye point rotates around when you look around. Neck gives a longer, more natural arc."
+         tool_tip="Joint the eye point rotates around when you look around. Neck gives a longer, more natural arc; with &quot;Turn head and neck with view&quot; the neck takes half of the turn."
          width="100">
          <combo_box.item
           label="Head"

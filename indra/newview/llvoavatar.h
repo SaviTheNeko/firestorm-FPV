@@ -498,6 +498,16 @@ protected:
     /*virtual*/ LLAvatarJointMesh*  createAvatarJointMesh(); // Returns LLViewerJointMesh
 public:
     void                updateHeadOffset();
+    void                updateImmersiveFPVHeadRotation();
+    bool                mImmersiveFPVHeadDriven{ false }; // Neck/head carry the mouselook rotation this frame
+private:
+    // Last animated (base) and driven (out) neck/head rotations, to avoid
+    // accumulating the drive when animation blending did not rewrite a joint.
+    LLQuaternion        mImmersiveFPVNeckBase;
+    LLQuaternion        mImmersiveFPVHeadBase;
+    LLQuaternion        mImmersiveFPVNeckOut;
+    LLQuaternion        mImmersiveFPVHeadOut;
+public:
     void                debugBodySize() const;
     void                postPelvisSetRecalc( void );
 

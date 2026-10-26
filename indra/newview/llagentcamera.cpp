@@ -1316,12 +1316,11 @@ static LLTrace::BlockTimerStatHandle FTM_UPDATE_CAMERA("Camera");
 extern bool gCubeSnapshot;
 
 //-----------------------------------------------------------------------------
-// get_immersive_fpv_rotation()
-// Immersive FPV view rotation. Mouse look is relative to the avatar root; the
-// animated head transform (pelvis, torso and neck animation) is applied on top.
-// Requires a valid gAgentAvatarp with mHeadp.
+// getImmersiveFPVMouseRotation()
+// Mouselook rotation in agent space. When sitting, the seat rotation is
+// included unless the camera is decoupled. Requires a valid gAgentAvatarp.
 //-----------------------------------------------------------------------------
-static LLQuaternion get_immersive_fpv_rotation()
+LLQuaternion LLAgentCamera::getImmersiveFPVMouseRotation() const
 {
     LLQuaternion mouse_rotation = gAgent.getFrameAgent().getQuaternion();
     if (gAgentAvatarp->getParent())
@@ -1332,7 +1331,24 @@ static LLQuaternion get_immersive_fpv_rotation()
             mouse_rotation *= ((LLViewerObject*)gAgentAvatarp->getParent())->getRenderRotation();
         }
     }
-    return mouse_rotation *
+    return mouse_rotation;
+}
+
+//-----------------------------------------------------------------------------
+// get_immersive_fpv_rotation()
+// Immersive FPV view rotation. Mouse look is relative to the avatar root; the
+// animated head transform (pelvis, torso and neck animation) is applied on top.
+// When the skeleton already carries the mouse rotation (neck/head driven),
+// the head joint rotation is the view rotation as is.
+// Requires a valid gAgentAvatarp with mHeadp.
+//-----------------------------------------------------------------------------
+static LLQuaternion get_immersive_fpv_rotation()
+{
+    if (gAgentAvatarp->mImmersiveFPVHeadDriven)
+    {
+        return gAgentAvatarp->mHeadp->getWorldRotation();
+    }
+    return gAgentCamera.getImmersiveFPVMouseRotation() *
         ~gAgentAvatarp->mRoot->getWorldRotation() *
         gAgentAvatarp->mHeadp->getWorldRotation();
 }

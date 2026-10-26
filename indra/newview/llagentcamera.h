@@ -110,6 +110,7 @@ public:
     ECameraMode     getCameraMode() const           { return mCameraMode; }
     ECameraMode     getLastCameraMode() const       { return mLastCameraMode; }
     void            updateCamera();                 // Call once per frame to update camera location/orientation
+    LLQuaternion    getImmersiveFPVMouseRotation() const; // Mouselook rotation in agent space, including seat rotation
     void            resetCamera();                  // Slam camera into its default position
     void            updateLastCamera();             // Set last camera to current camera
 

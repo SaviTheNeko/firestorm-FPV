@@ -5840,6 +5840,8 @@ bool LLVOAvatar::updateCharacter(LLAgent &agent)
         updateMotions(LLCharacter::NORMAL_UPDATE);
     }
 
+    updateImmersiveFPVHeadRotation();
+
     // Special handling for sitting on ground.
     if (!getParent() && (isSitting() || was_sit_ground_constrained))
     {
@@ -5896,6 +5898,72 @@ void LLVOAvatar::updateHeadOffset()
         F32 u = llmax(0.f, HEAD_MOVEMENT_AVG_TIME - (1.f / gFPSClamped));
         mHeadOffset = lerp(midEyePt, mHeadOffset,  u);
     }
+}
+
+//-----------------------------------------------------------------------------
+// updateImmersiveFPVHeadRotation()
+// Immersive FPV: turn the neck/head joints by the mouselook rotation on top of
+// the blended animation, so head attachments and rigged hair follow the view.
+// Must run after updateMotions(): LLHeadRotMotion resets neck/head every frame
+// in FPV, so the extra rotation does not accumulate.
+//-----------------------------------------------------------------------------
+void LLVOAvatar::updateImmersiveFPVHeadRotation()
+{
+    if (!isSelf() || !mHeadp || !mNeckp)
+    {
+        return;
+    }
+
+    // A joint still holding last frame's driven rotation was not rewritten by
+    // animation blending; fall back to its last animated rotation.
+    const bool was_driven = mImmersiveFPVHeadDriven;
+    LLQuaternion neck_rot = mNeckp->getRotation();
+    LLQuaternion head_rot = mHeadp->getRotation();
+    if (was_driven && neck_rot == mImmersiveFPVNeckOut)
+    {
+        neck_rot = mImmersiveFPVNeckBase;
+    }
+    if (was_driven && head_rot == mImmersiveFPVHeadOut)
+    {
+        head_rot = mImmersiveFPVHeadBase;
+    }
+    mImmersiveFPVHeadDriven = false;
+
+    static LLCachedControl<bool> immersive_fpv(gSavedSettings, "FSImmersiveFPV");
+    static LLCachedControl<bool> rotate_head(gSavedSettings, "FSImmersiveFPVRotateHead");
+    if (!immersive_fpv || !rotate_head || !gAgentCamera.cameraMouselook())
+    {
+        if (was_driven)
+        {
+            mNeckp->setRotation(neck_rot);
+            mHeadp->setRotation(head_rot);
+        }
+        return;
+    }
+
+    mImmersiveFPVNeckBase = neck_rot;
+    mImmersiveFPVHeadBase = head_rot;
+
+    // Mouse rotation relative to the avatar root, applied in head-local space.
+    // This makes the head world rotation equal the Immersive FPV view rotation.
+    const LLQuaternion look_rot = gAgentCamera.getImmersiveFPVMouseRotation() * ~mRoot->getWorldRotation();
+
+    // With the neck pivot, the neck takes part of the turn and the head the rest.
+    // The total is preserved exactly, so the camera stays in sync with the bones.
+    static LLCachedControl<S32> fpv_pivot(gSavedSettings, "FSImmersiveFPVPivot");
+    const F32 NECK_SHARE = 0.5f;
+    LLQuaternion neck_look_rot;
+    if (fpv_pivot == 1)
+    {
+        neck_look_rot = slerp(NECK_SHARE, LLQuaternion::DEFAULT, ~head_rot * look_rot * head_rot);
+    }
+
+    mImmersiveFPVNeckOut = neck_look_rot * neck_rot;
+    mImmersiveFPVHeadOut = look_rot * head_rot * ~neck_look_rot;
+    mNeckp->setRotation(mImmersiveFPVNeckOut);
+    mHeadp->setRotation(mImmersiveFPVHeadOut);
+
+    mImmersiveFPVHeadDriven = true;
 }
 
 void LLVOAvatar::debugBodySize() const
