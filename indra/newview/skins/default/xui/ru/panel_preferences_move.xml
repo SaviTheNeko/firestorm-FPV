@@ -120,11 +120,19 @@
 		</panel>
 		<panel label="FPV" name="tab-fpv">
 			<check_box label="Иммерсивный вид от первого лица (Immersive FPV)" name="FSImmersiveFPV" tool_tip="Если включено, камера в mouselook следует за анимированной головой аватара (положение и поворот). Если отключено, используется стандартная камера mouselook." />
-			<slider label="Смещение X (вперёд)" name="FSImmersiveFPVOffsetX" tool_tip="Смещение камеры Immersive FPV от головы в метрах, относительно поворота головы."/>
+			<check_box label="Авто-смещение глаз" name="FSImmersiveFPVAutoEyeOffset" tool_tip="Ставит камеру между глазами аватара. При обзоре глаза двигаются по дуге вокруг шарнира, как настоящая голова, а не поворачиваются на месте."/>
+			<text name="FSImmersiveFPVPivot_lbl">
+				Шарнир поворота:
+			</text>
+			<combo_box name="FSImmersiveFPVPivot" tool_tip="Сустав, вокруг которого поворачивается точка глаз при обзоре. Шея даёт более длинную и естественную дугу.">
+				<combo_box.item label="Голова" name="Head"/>
+				<combo_box.item label="Шея" name="Neck"/>
+			</combo_box>
+			<slider label="Смещение X (вперёд)" name="FSImmersiveFPVOffsetX" tool_tip="Точная подстройка точки глаз Immersive FPV в метрах, относительно направления взгляда. Добавляется к авто-смещению глаз."/>
 			<button name="Def_FSImmersiveFPVOffsetX" label="С" tool_tip="Сброс значения по умолчанию." />
-			<slider label="Смещение Y (влево)" name="FSImmersiveFPVOffsetY" tool_tip="Смещение камеры Immersive FPV от головы в метрах, относительно поворота головы."/>
+			<slider label="Смещение Y (влево)" name="FSImmersiveFPVOffsetY" tool_tip="Точная подстройка точки глаз Immersive FPV в метрах, относительно направления взгляда. Добавляется к авто-смещению глаз."/>
 			<button name="Def_FSImmersiveFPVOffsetY" label="С" tool_tip="Сброс значения по умолчанию." />
-			<slider label="Смещение Z (вверх)" name="FSImmersiveFPVOffsetZ" tool_tip="Смещение камеры Immersive FPV от головы в метрах, относительно поворота головы."/>
+			<slider label="Смещение Z (вверх)" name="FSImmersiveFPVOffsetZ" tool_tip="Точная подстройка точки глаз Immersive FPV в метрах, относительно направления взгляда. Добавляется к авто-смещению глаз."/>
 			<button name="Def_FSImmersiveFPVOffsetZ" label="С" tool_tip="Сброс значения по умолчанию." />
 			<slider label="Ближнее отсечение (м)" name="FSImmersiveFPVNearClip" tool_tip="Расстояние, ближе которого геометрия (например, собственная голова) не рисуется в Immersive FPV. Меньшие значения отсекают позже, но могут вызвать мерцание (z-fighting) дальних поверхностей. По умолчанию 0.1."/>
 			<button name="Def_FSImmersiveFPVNearClip" label="С" tool_tip="Сброс значения по умолчанию." />

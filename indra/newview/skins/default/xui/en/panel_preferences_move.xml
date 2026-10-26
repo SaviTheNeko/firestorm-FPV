@@ -1052,6 +1052,49 @@
          top="10"
          tool_tip="If enabled, the mouselook camera follows your avatar's animated head (position and rotation). If disabled, the standard mouselook camera is used."
          width="350" />
+        <check_box
+         control_name="FSImmersiveFPVAutoEyeOffset"
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         height="16"
+         label="Auto eye offset"
+         layout="topleft"
+         left="40"
+         name="FSImmersiveFPVAutoEyeOffset"
+         tool_tip="Place the camera between your avatar's eyes. When you look around, the eyes swing around the pivot joint like a real head instead of the camera turning in place."
+         top_pad="8"
+         width="300" />
+        <text
+         follows="left|top"
+         type="string"
+         length="1"
+         height="10"
+         layout="topleft"
+         left="40"
+         name="FSImmersiveFPVPivot_lbl"
+         top_pad="10"
+         width="125">
+            Rotation pivot:
+        </text>
+        <combo_box
+         control_name="FSImmersiveFPVPivot"
+         enabled_control="FSImmersiveFPV"
+         height="23"
+         layout="topleft"
+         left_pad="5"
+         top_delta="-4"
+         name="FSImmersiveFPVPivot"
+         tool_tip="Joint the eye point rotates around when you look around. Neck gives a longer, more natural arc."
+         width="100">
+         <combo_box.item
+          label="Head"
+          name="Head"
+          value="0"/>
+         <combo_box.item
+          label="Neck"
+          name="Neck"
+          value="1"/>
+        </combo_box>
         <slider
          can_edit_text="true"
          control_name="FSImmersiveFPVOffsetX"
@@ -1069,7 +1112,7 @@
          min_val="-1"
          name="FSImmersiveFPVOffsetX"
          show_text="true"
-         tool_tip="Immersive FPV camera offset from the head, in metres, relative to the head orientation."
+         tool_tip="Fine offset of the Immersive FPV eye point, in metres, relative to the view direction. Added on top of the auto eye offset."
          top_pad="10"
          width="305" />
         <button
@@ -1103,7 +1146,7 @@
          min_val="-1"
          name="FSImmersiveFPVOffsetY"
          show_text="true"
-         tool_tip="Immersive FPV camera offset from the head, in metres, relative to the head orientation."
+         tool_tip="Fine offset of the Immersive FPV eye point, in metres, relative to the view direction. Added on top of the auto eye offset."
          top_pad="5"
          width="305" />
         <button
@@ -1137,7 +1180,7 @@
          min_val="-1"
          name="FSImmersiveFPVOffsetZ"
          show_text="true"
-         tool_tip="Immersive FPV camera offset from the head, in metres, relative to the head orientation."
+         tool_tip="Fine offset of the Immersive FPV eye point, in metres, relative to the view direction. Added on top of the auto eye offset."
          top_pad="5"
          width="305" />
         <button

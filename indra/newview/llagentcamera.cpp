@@ -1316,6 +1316,28 @@ static LLTrace::BlockTimerStatHandle FTM_UPDATE_CAMERA("Camera");
 extern bool gCubeSnapshot;
 
 //-----------------------------------------------------------------------------
+// get_immersive_fpv_rotation()
+// Immersive FPV view rotation. Mouse look is relative to the avatar root; the
+// animated head transform (pelvis, torso and neck animation) is applied on top.
+// Requires a valid gAgentAvatarp with mHeadp.
+//-----------------------------------------------------------------------------
+static LLQuaternion get_immersive_fpv_rotation()
+{
+    LLQuaternion mouse_rotation = gAgent.getFrameAgent().getQuaternion();
+    if (gAgentAvatarp->getParent())
+    {
+        LLViewerObject* root_object = (LLViewerObject*)gAgentAvatarp->getRoot();
+        if (!root_object->flagCameraDecoupled())
+        {
+            mouse_rotation *= ((LLViewerObject*)gAgentAvatarp->getParent())->getRenderRotation();
+        }
+    }
+    return mouse_rotation *
+        ~gAgentAvatarp->mRoot->getWorldRotation() *
+        gAgentAvatarp->mHeadp->getWorldRotation();
+}
+
+//-----------------------------------------------------------------------------
 // updateCamera()
 //-----------------------------------------------------------------------------
 void LLAgentCamera::updateCamera()
@@ -1641,20 +1663,7 @@ void LLAgentCamera::updateCamera()
     static LLCachedControl<bool> immersive_fpv(gSavedSettings, "FSImmersiveFPV");
     if (immersive_fpv && cameraMouselook() && isAgentAvatarValid() && gAgentAvatarp->mHeadp)
     {
-        // Mouse look is relative to the avatar root. Apply the animated head
-        // transform afterwards, including pelvis, torso and neck animation.
-        LLQuaternion mouse_rotation = gAgent.getFrameAgent().getQuaternion();
-        if (gAgentAvatarp->getParent())
-        {
-            LLViewerObject* root_object = (LLViewerObject*)gAgentAvatarp->getRoot();
-            if (!root_object->flagCameraDecoupled())
-            {
-                mouse_rotation *= ((LLViewerObject*)gAgentAvatarp->getParent())->getRenderRotation();
-            }
-        }
-        const LLQuaternion camera_rotation = mouse_rotation *
-            ~gAgentAvatarp->mRoot->getWorldRotation() *
-            gAgentAvatarp->mHeadp->getWorldRotation();
+        const LLQuaternion camera_rotation = get_immersive_fpv_rotation();
         mCameraUpVector = LLVector3::z_axis * camera_rotation;
         focus_agent = position_agent + LLVector3::x_axis * camera_rotation;
     }
@@ -1977,23 +1986,43 @@ LLVector3d LLAgentCamera::calcCameraPositionTargetGlobal(bool *hit_limit)
         static LLCachedControl<bool> immersive_fpv(gSavedSettings, "FSImmersiveFPV");
         if (immersive_fpv)
         {
-            // Use the actual animated mHead joint origin, without eye/height offsets
-            // or ground clamping. Joint world positions are in agent coordinates.
+            // The eye point swings around a pivot joint (head or neck) on a lever
+            // that follows the full view rotation, like a real head turning on
+            // the neck. No eye/height fixups or ground clamping are applied.
+            // Joint world positions are in agent coordinates.
             if (gAgentAvatarp->mHeadp)
             {
                 if (hit_limit)
                 {
                     *hit_limit = false;
                 }
-                // User offset in head-local space (X forward, Y left, Z up), metres.
+                static LLCachedControl<S32> fpv_pivot(gSavedSettings, "FSImmersiveFPVPivot");
+                static LLCachedControl<bool> fpv_auto_eye_offset(gSavedSettings, "FSImmersiveFPVAutoEyeOffset");
                 static LLCachedControl<F32> fpv_offset_x(gSavedSettings, "FSImmersiveFPVOffsetX");
                 static LLCachedControl<F32> fpv_offset_y(gSavedSettings, "FSImmersiveFPVOffsetY");
                 static LLCachedControl<F32> fpv_offset_z(gSavedSettings, "FSImmersiveFPVOffsetZ");
-                const LLVector3 head_offset_local(llclamp((F32)fpv_offset_x, -1.f, 1.f),
-                                                  llclamp((F32)fpv_offset_y, -1.f, 1.f),
-                                                  llclamp((F32)fpv_offset_z, -1.f, 1.f));
-                return gAgent.getPosGlobalFromAgent(gAgentAvatarp->mHeadp->getWorldPosition() +
-                                                    head_offset_local * gAgentAvatarp->mHeadp->getWorldRotation());
+
+                const LLVector3 head_pos = gAgentAvatarp->mHeadp->getWorldPosition();
+                const LLQuaternion inv_head_rot = ~gAgentAvatarp->mHeadp->getWorldRotation();
+                LLJoint* pivot_joint = (fpv_pivot == 1 && gAgentAvatarp->mNeckp) ? gAgentAvatarp->mNeckp : gAgentAvatarp->mHeadp;
+                const LLVector3 pivot_pos = pivot_joint->getWorldPosition();
+
+                // Lever from pivot to eye point, in head-local space (X forward, Y left, Z up).
+                LLVector3 eye_offset(llclamp((F32)fpv_offset_x, -1.f, 1.f),
+                                     llclamp((F32)fpv_offset_y, -1.f, 1.f),
+                                     llclamp((F32)fpv_offset_z, -1.f, 1.f));
+                if (fpv_auto_eye_offset && gAgentAvatarp->mEyeLeftp && gAgentAvatarp->mEyeRightp)
+                {
+                    const LLVector3 eyes_pos = (gAgentAvatarp->mEyeLeftp->getWorldPosition() +
+                                                gAgentAvatarp->mEyeRightp->getWorldPosition()) * 0.5f;
+                    eye_offset += (eyes_pos - pivot_pos) * inv_head_rot;
+                }
+                else
+                {
+                    eye_offset += (head_pos - pivot_pos) * inv_head_rot;
+                }
+
+                return gAgent.getPosGlobalFromAgent(pivot_pos + eye_offset * get_immersive_fpv_rotation());
             }
             camera_position_global = gAgent.getPosGlobalFromAgent(gAgentAvatarp->getRenderPosition());
         }
