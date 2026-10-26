@@ -386,17 +386,6 @@
          name="first_person_avatar_visible"
          width="256" />
         <check_box
-         control_name="FSImmersiveFPV"
-         follows="left|top"
-         enabled_control="EnableMouselook"
-         height="16"
-         label="Immersive FPV"
-         layout="topleft"
-         name="FSImmersiveFPV"
-         top_pad="5"
-         tool_tip="If enabled, the mouselook camera follows your avatar's animated head (position and rotation). If disabled, the standard mouselook camera is used."
-         width="256" />
-        <check_box
          control_name="FSShowInterfaceInMouselook"
          follows="left|top"
          enabled_control="EnableMouselook"
@@ -1041,5 +1030,28 @@
          tool_tip="Enables teleporting via double click to a destination on the World Map."/>
 
 	 </panel>
+
+    <!-- FPV -->
+    <panel
+     top_pad="5"
+     bottom="-1"
+     left="1"
+     right="-1"
+     follows="all"
+     label="FPV"
+     name="tab-fpv">
+        <check_box
+         control_name="FSImmersiveFPV"
+         follows="left|top"
+         enabled_control="EnableMouselook"
+         height="16"
+         label="Immersive FPV"
+         layout="topleft"
+         left="20"
+         name="FSImmersiveFPV"
+         top="10"
+         tool_tip="If enabled, the mouselook camera follows your avatar's animated head (position and rotation). If disabled, the standard mouselook camera is used."
+         width="350" />
+    </panel>
 </tab_container>
 </panel>

@@ -31,7 +31,6 @@
 		<panel label="От первого лица" name="tab-mouselook">
 			<check_box label="Включить функциональность вида от первого лица (Mouselook)" name="EnableMouselook" tool_tip="Разрешить вид от первого лица и контроль камеры мышью"/>
 			<check_box label="Показывать аватара в режиме от первого лица" name="first_person_avatar_visible"/>
-			<check_box label="Иммерсивный вид от первого лица (Immersive FPV)" name="FSImmersiveFPV" tool_tip="Если включено, камера в mouselook следует за анимированной головой аватара (положение и поворот). Если отключено, используется стандартная камера mouselook." />
 			<check_box label="Показывать пользовательский интерфейс в режиме от первого лица" name="first_person_ui_visible"/>
 			<check_box label="Не закрывать окна чатов и радара в режиме от первого лица (Mouselook)" name="FSShowConvoAndRadarInML"/>
 			<check_box label="Включить контекстное меню в режиме от первого лица" tool_tip="Открыть контекстное меню в режиме от первого лица при нажатии ALT + правая кнопка мыши" name="FSEnableRightclickMenuInMouselook"/>
@@ -118,6 +117,9 @@
 			<check_box label="Показать дополнительную информацию о регионе на карте мира" name="FSAdvancedWorldmapRegionInfo" tool_tip="Показать дополнительную информацию о регионе на карте мира (Количество аватар и уровень зрелости)."/>
 			<check_box label="Показать сетку координат на карте мира." name="FSShowRegionGridCoordinates" tool_tip="Показать сетку координат на карте мира."/>
 			<check_box label="Телепортация при двойном нажатии на карте мира" name="FSWorldMapDoubleclickTeleport" tool_tip="Включение возможности телепортации при двойном нажатии на карте мира"/>
+		</panel>
+		<panel label="FPV" name="tab-fpv">
+			<check_box label="Иммерсивный вид от первого лица (Immersive FPV)" name="FSImmersiveFPV" tool_tip="Если включено, камера в mouselook следует за анимированной головой аватара (положение и поворот). Если отключено, используется стандартная камера mouselook." />
 		</panel>
 	</tab_container>
 </panel>
