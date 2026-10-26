@@ -15,6 +15,14 @@ Firestorm — бесплатный клиент для 3D-миров (Second Lif
 
 Основной фокус форка — изменённая иммерсивная / FPV-камера. Экспериментальные изменения могут быть в `master` и pre-release сборках.
 
+## Скачивание
+
+Готовая сборка форка под Windows:
+
+- [Windows build (MEGA)](https://mega.nz/file/sJdHBSaR#vGnoAHKPSeSyWTh-Q_--TUNd9Rho-hFsyr9zBPHT1Uc)
+
+> Это неофициальная сборка форка. Используйте на свой риск.
+
 ## Лицензия
 
 Firestorm — сторонний клиент, основанный на официальном [Second Life](https://github.com/secondlife/viewer) viewer. Код открыт с 2007 года и распространяется по LGPL. Форк сохраняет исходные лицензии и атрибуцию.
