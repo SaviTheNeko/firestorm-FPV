@@ -5338,16 +5338,31 @@ void LLVOAvatar::updateOrientation(LLAgent& agent, F32 speed, F32 delta_time)
             LLVector3 fwdDir = lerp(primDir, velDir, clamp_rescale(speed, 0.5f, 2.0f, 0.0f, 1.0f));
             if (isSelf() && gAgentCamera.cameraMouselook())
             {
+                // Immersive FPV: the camera follows the animated head, so steering the
+                // body by the camera axis feeds back into itself (and flips when looking
+                // straight down). Steer by the mouse-driven agent frame instead.
+                static LLCachedControl<bool> immersive_fpv(gSavedSettings, "FSImmersiveFPV");
+
                 // make sure fwdDir stays in same general direction as primdir
                 if (gAgent.getFlying())
                 {
-                    fwdDir = LLViewerCamera::getInstance()->getAtAxis();
+                    fwdDir = immersive_fpv ? gAgent.getAtAxis() : LLViewerCamera::getInstance()->getAtAxis();
                 }
                 else
                 {
-                    LLVector3 at_axis = LLViewerCamera::getInstance()->getAtAxis();
                     LLVector3 up_vector = gAgent.getReferenceUpVector();
-                    at_axis -= up_vector * (at_axis * up_vector);
+                    LLVector3 at_axis;
+                    if (immersive_fpv)
+                    {
+                        // Left axis stays horizontal at any pitch, so this does not
+                        // degenerate when looking straight up or down.
+                        at_axis = gAgent.getLeftAxis() % up_vector;
+                    }
+                    else
+                    {
+                        at_axis = LLViewerCamera::getInstance()->getAtAxis();
+                        at_axis -= up_vector * (at_axis * up_vector);
+                    }
                     at_axis.normalize();
 
                     F32 dot = fwdDir * at_axis;
