@@ -386,6 +386,17 @@
          name="first_person_avatar_visible"
          width="256" />
         <check_box
+         control_name="FSImmersiveFPV"
+         follows="left|top"
+         enabled_control="EnableMouselook"
+         height="16"
+         label="Immersive FPV"
+         layout="topleft"
+         name="FSImmersiveFPV"
+         top_pad="5"
+         tool_tip="If enabled, the mouselook camera follows your avatar's animated head (position and rotation). If disabled, the standard mouselook camera is used."
+         width="256" />
+        <check_box
          control_name="FSShowInterfaceInMouselook"
          follows="left|top"
          enabled_control="EnableMouselook"
