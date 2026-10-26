@@ -1985,7 +1985,15 @@ LLVector3d LLAgentCamera::calcCameraPositionTargetGlobal(bool *hit_limit)
                 {
                     *hit_limit = false;
                 }
-                return gAgent.getPosGlobalFromAgent(gAgentAvatarp->mHeadp->getWorldPosition());
+                // User offset in head-local space (X forward, Y left, Z up), metres.
+                static LLCachedControl<F32> fpv_offset_x(gSavedSettings, "FSImmersiveFPVOffsetX");
+                static LLCachedControl<F32> fpv_offset_y(gSavedSettings, "FSImmersiveFPVOffsetY");
+                static LLCachedControl<F32> fpv_offset_z(gSavedSettings, "FSImmersiveFPVOffsetZ");
+                const LLVector3 head_offset_local(llclamp((F32)fpv_offset_x, -1.f, 1.f),
+                                                  llclamp((F32)fpv_offset_y, -1.f, 1.f),
+                                                  llclamp((F32)fpv_offset_z, -1.f, 1.f));
+                return gAgent.getPosGlobalFromAgent(gAgentAvatarp->mHeadp->getWorldPosition() +
+                                                    head_offset_local * gAgentAvatarp->mHeadp->getWorldRotation());
             }
             camera_position_global = gAgent.getPosGlobalFromAgent(gAgentAvatarp->getRenderPosition());
         }

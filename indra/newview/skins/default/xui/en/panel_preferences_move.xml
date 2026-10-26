@@ -1052,6 +1052,108 @@
          top="10"
          tool_tip="If enabled, the mouselook camera follows your avatar's animated head (position and rotation). If disabled, the standard mouselook camera is used."
          width="350" />
+        <slider
+         can_edit_text="true"
+         control_name="FSImmersiveFPVOffsetX"
+         decimal_digits="2"
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         height="16"
+         increment="0.01"
+         initial_value="0"
+         layout="topleft"
+         label="Offset X (forward)"
+         label_width="130"
+         left="40"
+         max_val="1"
+         min_val="-1"
+         name="FSImmersiveFPVOffsetX"
+         show_text="true"
+         tool_tip="Immersive FPV camera offset from the head, in metres, relative to the head orientation."
+         top_pad="10"
+         width="305" />
+        <button
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         name="Def_FSImmersiveFPVOffsetX"
+         height="17"
+         label="D"
+         layout="topleft"
+         left_pad="3"
+         width="17"
+         tool_tip="Reset to the default value.">
+            <button.commit_callback
+             function="ResetControl"
+             parameter="FSImmersiveFPVOffsetX"/>
+        </button>
+        <slider
+         can_edit_text="true"
+         control_name="FSImmersiveFPVOffsetY"
+         decimal_digits="2"
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         height="16"
+         increment="0.01"
+         initial_value="0"
+         layout="topleft"
+         label="Offset Y (left)"
+         label_width="130"
+         left="40"
+         max_val="1"
+         min_val="-1"
+         name="FSImmersiveFPVOffsetY"
+         show_text="true"
+         tool_tip="Immersive FPV camera offset from the head, in metres, relative to the head orientation."
+         top_pad="5"
+         width="305" />
+        <button
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         name="Def_FSImmersiveFPVOffsetY"
+         height="17"
+         label="D"
+         layout="topleft"
+         left_pad="3"
+         width="17"
+         tool_tip="Reset to the default value.">
+            <button.commit_callback
+             function="ResetControl"
+             parameter="FSImmersiveFPVOffsetY"/>
+        </button>
+        <slider
+         can_edit_text="true"
+         control_name="FSImmersiveFPVOffsetZ"
+         decimal_digits="2"
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         height="16"
+         increment="0.01"
+         initial_value="0"
+         layout="topleft"
+         label="Offset Z (up)"
+         label_width="130"
+         left="40"
+         max_val="1"
+         min_val="-1"
+         name="FSImmersiveFPVOffsetZ"
+         show_text="true"
+         tool_tip="Immersive FPV camera offset from the head, in metres, relative to the head orientation."
+         top_pad="5"
+         width="305" />
+        <button
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         name="Def_FSImmersiveFPVOffsetZ"
+         height="17"
+         label="D"
+         layout="topleft"
+         left_pad="3"
+         width="17"
+         tool_tip="Reset to the default value.">
+            <button.commit_callback
+             function="ResetControl"
+             parameter="FSImmersiveFPVOffsetZ"/>
+        </button>
     </panel>
 </tab_container>
 </panel>

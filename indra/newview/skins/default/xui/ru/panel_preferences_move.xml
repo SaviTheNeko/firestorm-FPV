@@ -120,6 +120,12 @@
 		</panel>
 		<panel label="FPV" name="tab-fpv">
 			<check_box label="Иммерсивный вид от первого лица (Immersive FPV)" name="FSImmersiveFPV" tool_tip="Если включено, камера в mouselook следует за анимированной головой аватара (положение и поворот). Если отключено, используется стандартная камера mouselook." />
+			<slider label="Смещение X (вперёд)" name="FSImmersiveFPVOffsetX" tool_tip="Смещение камеры Immersive FPV от головы в метрах, относительно поворота головы."/>
+			<button name="Def_FSImmersiveFPVOffsetX" label="С" tool_tip="Сброс значения по умолчанию." />
+			<slider label="Смещение Y (влево)" name="FSImmersiveFPVOffsetY" tool_tip="Смещение камеры Immersive FPV от головы в метрах, относительно поворота головы."/>
+			<button name="Def_FSImmersiveFPVOffsetY" label="С" tool_tip="Сброс значения по умолчанию." />
+			<slider label="Смещение Z (вверх)" name="FSImmersiveFPVOffsetZ" tool_tip="Смещение камеры Immersive FPV от головы в метрах, относительно поворота головы."/>
+			<button name="Def_FSImmersiveFPVOffsetZ" label="С" tool_tip="Сброс значения по умолчанию." />
 		</panel>
 	</tab_container>
 </panel>

@@ -23563,6 +23563,39 @@ Change of this parameter will affect the layout of buttons in notification toast
         <key>Value</key>
         <integer>1</integer>
     </map>
+    <key>FSImmersiveFPVOffsetX</key>
+    <map>
+        <key>Comment</key>
+        <string>Immersive FPV camera offset from the head joint along head-local X axis, forward (+) / backward (-), in metres (-1..1).</string>
+        <key>Persist</key>
+        <integer>1</integer>
+        <key>Type</key>
+        <string>F32</string>
+        <key>Value</key>
+        <real>0.0</real>
+    </map>
+    <key>FSImmersiveFPVOffsetY</key>
+    <map>
+        <key>Comment</key>
+        <string>Immersive FPV camera offset from the head joint along head-local Y axis, left (+) / right (-), in metres (-1..1).</string>
+        <key>Persist</key>
+        <integer>1</integer>
+        <key>Type</key>
+        <string>F32</string>
+        <key>Value</key>
+        <real>0.0</real>
+    </map>
+    <key>FSImmersiveFPVOffsetZ</key>
+    <map>
+        <key>Comment</key>
+        <string>Immersive FPV camera offset from the head joint along head-local Z axis, up (+) / down (-), in metres (-1..1).</string>
+        <key>Persist</key>
+        <integer>1</integer>
+        <key>Type</key>
+        <string>F32</string>
+        <key>Value</key>
+        <real>0.0</real>
+    </map>
     <key>FSShowInterfaceInMouselook</key>
     <map>
         <key>Comment</key>
