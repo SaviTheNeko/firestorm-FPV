@@ -2,27 +2,27 @@
 
 # firestorm-FPV
 
-**Неофициальный форк [Firestorm](https://www.firestormviewer.org) с изменённой иммерсивной / FPV-камерой.**
+**An unofficial fork of [Firestorm](https://www.firestormviewer.org) with a modified immersive / FPV camera.**
 
-Firestorm — бесплатный клиент для 3D-миров (Second Life, OpenSim и др.), где пользователи могут создавать, общаться и взаимодействовать.
+Firestorm is a free client for 3D virtual worlds such as Second Life and various OpenSim worlds, where users can create, connect, and interact with others.
 
-> Это не официальный Firestorm. Форк не поддерживается командой Firestorm.
+> This is not the official Firestorm. This fork is not supported by the Firestorm team.
 
-- Репозиторий форка: https://github.com/SaviTheNeko/firestorm-FPV
-- Оригинальный проект: https://www.firestormviewer.org
+- Fork repository: https://github.com/SaviTheNeko/firestorm-FPV
+- Upstream project: https://www.firestormviewer.org
 
-## Изменения
+## Changes
 
-Основной фокус форка — изменённая иммерсивная / FPV-камера. Экспериментальные изменения могут быть в `master` и pre-release сборках.
+The main focus of this fork is a modified immersive / FPV camera. Experimental changes may be present in `master` and pre-release builds.
 
-## Скачивание
+## Download
 
-Готовая сборка форка под Windows:
+A ready-to-use Windows build of the fork:
 
 - [Windows build (MEGA)](https://mega.nz/file/sJdHBSaR#vGnoAHKPSeSyWTh-Q_--TUNd9Rho-hFsyr9zBPHT1Uc)
 
-> Это неофициальная сборка форка. Используйте на свой риск.
+> This is an unofficial fork build. Use at your own risk.
 
-## Лицензия
+## License
 
-Firestorm — сторонний клиент, основанный на официальном [Second Life](https://github.com/secondlife/viewer) viewer. Код открыт с 2007 года и распространяется по LGPL. Форк сохраняет исходные лицензии и атрибуцию.
+Firestorm is a third-party viewer derived from the official [Second Life](https://github.com/secondlife/viewer) viewer. The codebase has been open source since 2007 and is available under the LGPL license. This fork retains the original licenses and attribution.
