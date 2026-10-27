@@ -5948,10 +5948,9 @@ void LLVOAvatar::updateImmersiveFPVHeadRotation()
     // rotation into the Immersive FPV view rotation: the mouse rotation relative
     // to the avatar root on top of the animation, or the plain mouse rotation
     // when head animation following is disabled.
-    static LLCachedControl<bool> follow_animation(gSavedSettings, "FSImmersiveFPVFollowAnimation");
     const LLQuaternion mouse_rot = gAgentCamera.getImmersiveFPVMouseRotation();
     LLQuaternion look_rot = mouse_rot * ~mRoot->getWorldRotation();
-    if (!follow_animation)
+    if (!gAgentCamera.immersiveFPVFollowsAnimation())
     {
         LLJoint* chest = mNeckp->getParent();
         const LLQuaternion head_world_rot = head_rot * neck_rot * (chest ? chest->getWorldRotation() : mRoot->getWorldRotation());

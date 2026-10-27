@@ -1316,6 +1316,23 @@ static LLTrace::BlockTimerStatHandle FTM_UPDATE_CAMERA("Camera");
 extern bool gCubeSnapshot;
 
 //-----------------------------------------------------------------------------
+// immersiveFPVFollowsAnimation()
+// Follow animation, optionally only while sitting on an object (furniture
+// animations can pose the head any way; standing and walking assume upright).
+// Sitting on the ground has no parent object and does not count.
+//-----------------------------------------------------------------------------
+bool LLAgentCamera::immersiveFPVFollowsAnimation() const
+{
+    static LLCachedControl<bool> follow_animation(gSavedSettings, "FSImmersiveFPVFollowAnimation");
+    static LLCachedControl<bool> only_on_furniture(gSavedSettings, "FSImmersiveFPVFollowAnimationOnlySitting");
+    if (!follow_animation)
+    {
+        return false;
+    }
+    return !only_on_furniture || (isAgentAvatarValid() && gAgentAvatarp->isSitting() && gAgentAvatarp->getParent());
+}
+
+//-----------------------------------------------------------------------------
 // getImmersiveFPVMouseRotation()
 // Mouselook rotation in agent space. When sitting, the seat rotation is
 // included unless the camera is decoupled. Requires a valid gAgentAvatarp.
@@ -1349,8 +1366,7 @@ static LLQuaternion get_immersive_fpv_rotation()
     {
         return gAgentAvatarp->mHeadp->getWorldRotation();
     }
-    static LLCachedControl<bool> follow_animation(gSavedSettings, "FSImmersiveFPVFollowAnimation");
-    if (!follow_animation)
+    if (!gAgentCamera.immersiveFPVFollowsAnimation())
     {
         return gAgentCamera.getImmersiveFPVMouseRotation();
     }

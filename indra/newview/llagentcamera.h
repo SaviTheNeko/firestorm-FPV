@@ -111,6 +111,7 @@ public:
     ECameraMode     getLastCameraMode() const       { return mLastCameraMode; }
     void            updateCamera();                 // Call once per frame to update camera location/orientation
     LLQuaternion    getImmersiveFPVMouseRotation() const; // Mouselook rotation in agent space, including seat rotation
+    bool            immersiveFPVFollowsAnimation() const; // Whether the Immersive FPV view follows the animated head right now
     void            resetCamera();                  // Slam camera into its default position
     void            updateLastCamera();             // Set last camera to current camera
 

@@ -1065,6 +1065,18 @@
          top_pad="8"
          width="300" />
         <check_box
+         control_name="FSImmersiveFPVFollowAnimationOnlySitting"
+         enabled_control="FSImmersiveFPVFollowAnimation"
+         follows="left|top"
+         height="16"
+         label="Only when sitting on objects"
+         layout="topleft"
+         left="60"
+         name="FSImmersiveFPVFollowAnimationOnlySitting"
+         tool_tip="Follow head animation only while sitting on an object (beds, chairs and other furniture with their own animations). Standing, walking and sitting on the ground keep the view upright and controlled by the mouse."
+         top_pad="3"
+         width="300" />
+        <check_box
          control_name="FSImmersiveFPVAutoEyeOffset"
          enabled_control="FSImmersiveFPV"
          follows="left|top"
@@ -1074,7 +1086,7 @@
          left="40"
          name="FSImmersiveFPVAutoEyeOffset"
          tool_tip="Place the camera between your avatar's eyes. When you look around, the eyes swing around the pivot joint like a real head instead of the camera turning in place."
-         top_pad="3"
+         top_pad="5"
          width="300" />
         <check_box
          control_name="FSImmersiveFPVRotateHead"
