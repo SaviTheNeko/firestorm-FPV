@@ -5931,7 +5931,19 @@ void LLVOAvatar::updateImmersiveFPVHeadRotation()
 
     static LLCachedControl<bool> immersive_fpv(gSavedSettings, "FSImmersiveFPV");
     static LLCachedControl<bool> rotate_head(gSavedSettings, "FSImmersiveFPVRotateHead");
-    if (!immersive_fpv || !rotate_head || !gAgentCamera.cameraMouselook())
+    const bool fpv_active = immersive_fpv && gAgentCamera.cameraMouselook();
+
+    // Animated head rotation relative to the avatar root, for the camera.
+    LLJoint* chest = mNeckp->getParent();
+    const LLQuaternion root_rot = mRoot->getWorldRotation();
+    const LLQuaternion head_world_rot = head_rot * neck_rot * (chest ? chest->getWorldRotation() : root_rot);
+    mImmersiveFPVAnimValid = fpv_active;
+    if (fpv_active)
+    {
+        mImmersiveFPVAnimRot = ~root_rot * head_world_rot;
+    }
+
+    if (!fpv_active || !rotate_head)
     {
         if (was_driven)
         {
@@ -5945,17 +5957,13 @@ void LLVOAvatar::updateImmersiveFPVHeadRotation()
     mImmersiveFPVHeadBase = head_rot;
 
     // Rotation applied in head-local space that turns the animated head world
-    // rotation into the Immersive FPV view rotation: the mouse rotation relative
-    // to the avatar root on top of the animation, or the plain mouse rotation
-    // when head animation following is disabled.
+    // rotation into the Immersive FPV view rotation: the mouse rotation on top
+    // of the animation (or alone when animation following is disabled), plus
+    // the bone tracking correction.
     const LLQuaternion mouse_rot = gAgentCamera.getImmersiveFPVMouseRotation();
-    LLQuaternion look_rot = mouse_rot * ~mRoot->getWorldRotation();
-    if (!gAgentCamera.immersiveFPVFollowsAnimation())
-    {
-        LLJoint* chest = mNeckp->getParent();
-        const LLQuaternion head_world_rot = head_rot * neck_rot * (chest ? chest->getWorldRotation() : mRoot->getWorldRotation());
-        look_rot = mouse_rot * ~head_world_rot;
-    }
+    LLQuaternion view_rot = gAgentCamera.immersiveFPVFollowsAnimation() ? mouse_rot * mImmersiveFPVAnimRot : mouse_rot;
+    view_rot = view_rot * gAgentCamera.getFPVTrackCorrection();
+    const LLQuaternion look_rot = view_rot * ~head_world_rot;
 
     // With the neck pivot, the neck takes part of the turn and the head the rest.
     // The total is preserved exactly, so the camera stays in sync with the bones.

@@ -112,6 +112,21 @@ public:
     void            updateCamera();                 // Call once per frame to update camera location/orientation
     LLQuaternion    getImmersiveFPVMouseRotation() const; // Mouselook rotation in agent space, including seat rotation
     bool            immersiveFPVFollowsAnimation() const; // Whether the Immersive FPV view follows the animated head right now
+
+    // FPV bone tracking: click another avatar's bone in mouselook to keep the view on it.
+    // While tracking, the mouselook frame is aimed at the bone instead of following
+    // the mouse, and a per-frame correction (applied on top of the normal view)
+    // keeps the bone exactly centred.
+    bool            handleFPVTrackClick();          // Starts/stops tracking; true if the click was consumed
+    bool            isFPVTracking() const           { return mFPVTrackAvatarID.notNull(); }
+    const LLQuaternion& getFPVTrackCorrection() const { return mFPVTrackCorrection; } // Identity when not tracking
+    void            stopFPVTracking();
+private:
+    void            updateFPVTracking();
+    LLUUID          mFPVTrackAvatarID;
+    std::string     mFPVTrackJointName;
+    LLQuaternion    mFPVTrackCorrection;            // Agent space, applied after the view rotation; recomputed every frame
+public:
     void            resetCamera();                  // Slam camera into its default position
     void            updateLastCamera();             // Set last camera to current camera
 

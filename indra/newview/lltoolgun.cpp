@@ -113,16 +113,20 @@ bool LLToolGun::handleHover(S32 x, S32 y, MASK mask)
             // <FS:Ansariel> Use faster LLCachedControl
             //if (gSavedSettings.getBOOL("InvertMouse"))
             static LLCachedControl<bool> invertMouse(gSavedSettings, "InvertMouse");
-            if (invertMouse)
+            // While tracking a bone the view is aimed by LLAgentCamera, not the mouse.
+            if (!gAgentCamera.isFPVTracking())
             {
-                gAgent.pitch(mouse_sensitivity * -dy);
+                if (invertMouse)
+                {
+                    gAgent.pitch(mouse_sensitivity * -dy);
+                }
+                else
+                {
+                    gAgent.pitch(mouse_sensitivity * dy);
+                }
+                LLVector3 skyward = gAgent.getReferenceUpVector();
+                gAgent.rotate(mouse_sensitivity * dx, skyward.mV[VX], skyward.mV[VY], skyward.mV[VZ]);
             }
-            else
-            {
-                gAgent.pitch(mouse_sensitivity * dy);
-            }
-            LLVector3 skyward = gAgent.getReferenceUpVector();
-            gAgent.rotate(mouse_sensitivity * dx, skyward.mV[VX], skyward.mV[VY], skyward.mV[VZ]);
 
             // <FS:Ansariel> Use faster LLCachedControl
             //if (gSavedSettings.getBOOL("MouseSun"))

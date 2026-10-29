@@ -500,6 +500,8 @@ public:
     void                updateHeadOffset();
     void                updateImmersiveFPVHeadRotation();
     bool                mImmersiveFPVHeadDriven{ false }; // Neck/head carry the mouselook rotation this frame
+    bool                mImmersiveFPVAnimValid{ false };  // mImmersiveFPVAnimRot is up to date
+    LLQuaternion        mImmersiveFPVAnimRot;             // Animated head rotation relative to the avatar root
 private:
     // Last animated (base) and driven (out) neck/head rotations, to avoid
     // accumulating the drive when animation blending did not rewrite a joint.

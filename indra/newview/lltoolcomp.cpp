@@ -771,6 +771,13 @@ bool LLToolCompGun::handleMouseDown(S32 x, S32 y, MASK mask)
         return false;
     }
 
+    // FPV bone tracking takes the click when a bone is under the crosshair
+    // (or to release the tracked one); otherwise fall through to grab/touch.
+    if (gAgentCamera.handleFPVTrackClick())
+    {
+        return true;
+    }
+
     // On mousedown, start grabbing
     gGrabTransientTool = this;
     LLToolMgr::getInstance()->getCurrentToolset()->selectTool( (LLTool*) mGrab );
@@ -786,6 +793,13 @@ bool LLToolCompGun::handleDoubleClick(S32 x, S32 y, MASK mask)
     {
         gAgent.setControlFlags(AGENT_CONTROL_ML_LBUTTON_DOWN);
         return false;
+    }
+
+    // FPV bone tracking takes the click when a bone is under the crosshair
+    // (or to release the tracked one); otherwise fall through to grab/touch.
+    if (gAgentCamera.handleFPVTrackClick())
+    {
+        return true;
     }
 
     // On mousedown, start grabbing

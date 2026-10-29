@@ -1100,6 +1100,18 @@
          tool_tip="Rotate your avatar's neck and head bones as you look around, so hair and head attachments move with the view. Visible only in your own viewer."
          top_pad="3"
          width="300" />
+        <check_box
+         control_name="FSImmersiveFPVClickTrack"
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         height="16"
+         label="Click to track bone"
+         layout="topleft"
+         left="40"
+         name="FSImmersiveFPVClickTrack"
+         tool_tip="In mouselook, left click on another avatar's bone to keep looking at it; the mouse no longer turns the view until you click again. Clicking where no bone is under the crosshair works as usual (touch/grab). Scripts that take the left mouse button keep priority."
+         top_pad="3"
+         width="300" />
         <text
          follows="left|top"
          type="string"

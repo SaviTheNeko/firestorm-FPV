@@ -1360,19 +1360,238 @@ LLQuaternion LLAgentCamera::getImmersiveFPVMouseRotation() const
 // the head joint rotation is the view rotation as is.
 // Requires a valid gAgentAvatarp with mHeadp.
 //-----------------------------------------------------------------------------
-static LLQuaternion get_immersive_fpv_rotation()
+static LLQuaternion get_immersive_fpv_base_rotation()
 {
-    if (gAgentAvatarp->mImmersiveFPVHeadDriven)
-    {
-        return gAgentAvatarp->mHeadp->getWorldRotation();
-    }
+    LLQuaternion rotation;
     if (!gAgentCamera.immersiveFPVFollowsAnimation())
     {
-        return gAgentCamera.getImmersiveFPVMouseRotation();
+        rotation = gAgentCamera.getImmersiveFPVMouseRotation();
     }
-    return gAgentCamera.getImmersiveFPVMouseRotation() *
-        ~gAgentAvatarp->mRoot->getWorldRotation() *
-        gAgentAvatarp->mHeadp->getWorldRotation();
+    else if (gAgentAvatarp->mImmersiveFPVAnimValid)
+    {
+        // Current mouse rotation on top of this frame's animation. Equals the
+        // driven head rotation, but without its one-frame mouse latency.
+        rotation = gAgentCamera.getImmersiveFPVMouseRotation() * gAgentAvatarp->mImmersiveFPVAnimRot;
+    }
+    else if (gAgentAvatarp->mImmersiveFPVHeadDriven)
+    {
+        rotation = gAgentAvatarp->mHeadp->getWorldRotation();
+    }
+    else
+    {
+        rotation = gAgentCamera.getImmersiveFPVMouseRotation() *
+            ~gAgentAvatarp->mRoot->getWorldRotation() *
+            gAgentAvatarp->mHeadp->getWorldRotation();
+    }
+    return rotation;
+}
+
+// Immersive FPV view rotation including the bone tracking correction.
+static LLQuaternion get_immersive_fpv_rotation()
+{
+    return get_immersive_fpv_base_rotation() * gAgentCamera.getFPVTrackCorrection();
+}
+
+// Turns the mouselook frame towards forward (agent space) along the shortest
+// path, split into pitch about the left axis and yaw about the up vector, the
+// way the mouse turns it, so the frame stays upright and changes continuously.
+// When forward lies beyond straight up/down, the shortest path goes over the
+// vertical as pure pitch and stops at the LLAgent::pitch limits instead of
+// spinning the heading around (which would roll the picture); the tracking
+// correction covers the rest.
+static void set_fpv_mouselook_direction(LLVector3 forward)
+{
+    // The mouselook frame is relative to the seat when sitting
+    // (see getImmersiveFPVMouseRotation()).
+    if (gAgentAvatarp->getParent())
+    {
+        LLViewerObject* root_object = (LLViewerObject*)gAgentAvatarp->getRoot();
+        if (!root_object->flagCameraDecoupled())
+        {
+            forward = forward * ~((LLViewerObject*)gAgentAvatarp->getParent())->getRenderRotation();
+        }
+    }
+    const LLVector3 up = gAgent.getReferenceUpVector();
+    const LLVector3 current = gAgent.getAtAxis();
+
+    LLVector3 axis = current % forward;
+    const F32 sin_angle = axis.normVec();
+    if (sin_angle < 1e-6f)
+    {
+        return;
+    }
+    const LLVector3 rotation = axis * atan2f(sin_angle, current * forward);
+    const F32 pitch_step = rotation * gAgent.getLeftAxis();
+    const F32 yaw_step = rotation * up;
+
+    gAgent.pitch(pitch_step); // positive pitch is down; LLAgent::pitch keeps its limits
+    gAgent.rotate(yaw_step, up.mV[VX], up.mV[VY], up.mV[VZ]);
+}
+
+//-----------------------------------------------------------------------------
+// FPV bone tracking
+// A click in mouselook picks the bone of another avatar closest to the view
+// centre (by angle). While tracking, the mouse does not turn the view; each
+// frame the mouselook frame is aimed (upright, as the mouse would) so that the
+// view with the head animation on top points at the bone, and a small
+// correction rotation centres it exactly, keeping the roll of the head/body.
+// The correction is recomputed from scratch every frame, so no twist
+// accumulates, and the frame turns along the shortest path (over the vertical
+// rather than spinning its heading), so it never flips.
+//-----------------------------------------------------------------------------
+bool LLAgentCamera::handleFPVTrackClick()
+{
+    static LLCachedControl<bool> immersive_fpv(gSavedSettings, "FSImmersiveFPV");
+    static LLCachedControl<bool> click_track(gSavedSettings, "FSImmersiveFPVClickTrack");
+    if (!immersive_fpv || !click_track || !cameraMouselook() || !isAgentAvatarValid())
+    {
+        return false;
+    }
+
+    if (isFPVTracking())
+    {
+        stopFPVTracking();
+        return true;
+    }
+
+    const F32 MAX_PICK_ANGLE = 4.f * DEG_TO_RAD;
+    const F32 MIN_PICK_DISTANCE = 0.1f;
+    const F32 MAX_PICK_DISTANCE = 30.f;
+    const F32 DISTANCE_BIAS = 0.002f; // radians per metre, prefers the nearer bone on near-ties
+
+    const LLVector3 cam_pos = LLViewerCamera::getInstance()->getOrigin();
+    const LLVector3 cam_at = LLViewerCamera::getInstance()->getAtAxis();
+
+    F32 best_score = F32_MAX;
+    LLUUID best_avatar_id;
+    std::string best_joint_name;
+    for (LLCharacter* character : LLCharacter::sInstances)
+    {
+        // Own avatar is never a target: the camera moves with it.
+        LLVOAvatar* avatar = dynamic_cast<LLVOAvatar*>(character);
+        if (!avatar || avatar->isDead() || avatar->isControlAvatar() || avatar->isSelf())
+        {
+            continue;
+        }
+        for (LLAvatarJoint* joint : avatar->getSkeleton())
+        {
+            if (!joint || joint->getName() == "mRoot" || joint->getName() == "mScreen")
+            {
+                continue;
+            }
+            LLVector3 to_joint = joint->getWorldPosition() - cam_pos;
+            const F32 distance = to_joint.normVec();
+            if (distance < MIN_PICK_DISTANCE || distance > MAX_PICK_DISTANCE)
+            {
+                continue;
+            }
+            const F32 angle = acosf(llclamp(to_joint * cam_at, -1.f, 1.f));
+            if (angle > MAX_PICK_ANGLE)
+            {
+                continue;
+            }
+            const F32 score = angle + distance * DISTANCE_BIAS;
+            if (score < best_score)
+            {
+                best_score = score;
+                best_avatar_id = avatar->getID();
+                best_joint_name = joint->getName();
+            }
+        }
+    }
+
+    if (best_avatar_id.isNull())
+    {
+        return false; // nothing under the crosshair; let the click do its usual thing
+    }
+
+    mFPVTrackAvatarID = best_avatar_id;
+    mFPVTrackJointName = best_joint_name;
+    mFPVTrackCorrection = LLQuaternion::DEFAULT;
+    LL_INFOS("ImmersiveFPV") << "Tracking bone " << mFPVTrackJointName << " of avatar " << mFPVTrackAvatarID << LL_ENDL;
+    return true;
+}
+
+void LLAgentCamera::stopFPVTracking()
+{
+    // Hand the current view direction back to the mouselook frame, without the
+    // head animation part, so releasing does not jump the view.
+    if (isFPVTracking() && isAgentAvatarValid() && gAgentAvatarp->mHeadp)
+    {
+        LLQuaternion mouse_rot = get_immersive_fpv_rotation();
+        if (immersiveFPVFollowsAnimation() && gAgentAvatarp->mImmersiveFPVAnimValid)
+        {
+            mouse_rot = mouse_rot * ~gAgentAvatarp->mImmersiveFPVAnimRot;
+        }
+        set_fpv_mouselook_direction(LLVector3::x_axis * mouse_rot);
+    }
+
+    mFPVTrackAvatarID.setNull();
+    mFPVTrackJointName.clear();
+    mFPVTrackCorrection = LLQuaternion::DEFAULT;
+}
+
+void LLAgentCamera::updateFPVTracking()
+{
+    if (!isFPVTracking())
+    {
+        return;
+    }
+
+    static LLCachedControl<bool> immersive_fpv(gSavedSettings, "FSImmersiveFPV");
+    LLVOAvatar* avatar = nullptr;
+    if (immersive_fpv && cameraMouselook() && isAgentAvatarValid() && gAgentAvatarp->mHeadp)
+    {
+        avatar = dynamic_cast<LLVOAvatar*>(gObjectList.findObject(mFPVTrackAvatarID));
+    }
+    LLJoint* joint = (avatar && !avatar->isDead()) ? avatar->getJoint(mFPVTrackJointName) : nullptr;
+    if (!joint)
+    {
+        stopFPVTracking();
+        return;
+    }
+
+    const F32 MAX_TRACK_DISTANCE = 64.f;
+    const F32 MIN_TRACK_DISTANCE = 0.05f;
+    LLVector3 to_target = joint->getWorldPosition() - LLViewerCamera::getInstance()->getOrigin();
+    const F32 distance = to_target.normVec();
+    if (distance > MAX_TRACK_DISTANCE)
+    {
+        stopFPVTracking();
+        return;
+    }
+    if (distance < MIN_TRACK_DISTANCE)
+    {
+        return;
+    }
+
+    // Aim the mouselook frame so that, with the head animation on top, the view
+    // points at the bone (the animation can turn the head far from the frame,
+    // e.g. lying down). Then centre the bone exactly with the shortest arc from
+    // the normal view onto it; that residual is only non-zero where the frame
+    // heading is held (nearly straight up/down) and stays small.
+    LLVector3 frame_dir = to_target;
+    if (immersiveFPVFollowsAnimation() && gAgentAvatarp->mImmersiveFPVAnimValid)
+    {
+        frame_dir = frame_dir * ~gAgentAvatarp->mImmersiveFPVAnimRot;
+    }
+    set_fpv_mouselook_direction(frame_dir);
+    // Correction: look straight at the bone, with the view's up taken from the
+    // normal view (head and body, including their animation). The roll then
+    // always comes from the avatar and does not depend on how large the
+    // correction is (a shortest arc would add roll that grows with it).
+    const LLQuaternion base_rot = get_immersive_fpv_base_rotation();
+    LLVector3 left = (LLVector3::z_axis * base_rot) % to_target;
+    if (left.normVec() > 1e-4f)
+    {
+        const LLVector3 up = to_target % left;
+        mFPVTrackCorrection = ~base_rot * LLQuaternion(to_target, left, up);
+        mFPVTrackCorrection.normalize();
+    }
+    else
+    {
+        mFPVTrackCorrection.shortestArc(LLVector3::x_axis * base_rot, to_target);
+    }
 }
 
 //-----------------------------------------------------------------------------
@@ -1385,6 +1604,8 @@ void LLAgentCamera::updateCamera()
     {
         return;
     }
+
+    updateFPVTracking();
 
     // - changed camera_skyward to the new global "mCameraUpVector"
     mCameraUpVector = LLVector3::z_axis;
