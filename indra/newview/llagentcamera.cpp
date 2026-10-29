@@ -1595,6 +1595,108 @@ void LLAgentCamera::updateFPVTracking()
 }
 
 //-----------------------------------------------------------------------------
+// FPV depth of field autofocus
+// Focuses on the tracked bone while tracking, otherwise on what lies at the
+// view centre. Unlike the generic mouselook focus it ignores HUDs and the own
+// avatar with its attachments (the eye point sits inside the head), finds
+// other avatars by their bones (so mesh bodies count without a costly rigged
+// raycast), and focuses at infinity when the centre ray hits nothing.
+//-----------------------------------------------------------------------------
+bool LLAgentCamera::getImmersiveFPVFocusPoint(LLVector3& focus_point) const
+{
+    static LLCachedControl<bool> immersive_fpv(gSavedSettings, "FSImmersiveFPV");
+    static LLCachedControl<bool> dof_autofocus(gSavedSettings, "FSImmersiveFPVDoFAutofocus");
+    if (!immersive_fpv || !dof_autofocus || !cameraMouselook() || !isAgentAvatarValid())
+    {
+        return false;
+    }
+
+    if (isFPVTracking())
+    {
+        LLVOAvatar* avatar = dynamic_cast<LLVOAvatar*>(gObjectList.findObject(mFPVTrackAvatarID));
+        LLJoint* joint = (avatar && !avatar->isDead()) ? avatar->getJoint(mFPVTrackJointName) : nullptr;
+        if (joint)
+        {
+            focus_point = joint->getWorldPosition();
+            return true;
+        }
+    }
+
+    const F32 MAX_FOCUS_DISTANCE = 512.f;
+    const F32 SELF_SKIP_STEP = 0.01f;    // restart the ray just past a hit on the own avatar
+    const S32 MAX_SELF_SKIPS = 4;
+    const F32 BONE_RADIUS = 0.15f;       // rough body thickness around a bone
+    const F32 AVATAR_CULL_RADIUS = 2.5f; // farther from the ray than this, no bone can be near it
+
+    const LLViewerCamera* camera = LLViewerCamera::getInstance();
+    const LLVector3 cam_pos = camera->getOrigin();
+    const LLVector3 cam_at = camera->getAtAxis();
+    const F32 near_dist = camera->getNear();
+    F32 focus_distance = MAX_FOCUS_DISTANCE;
+
+    // World geometry along the view centre, stepping past the own avatar
+    LLVector4a start, end, hit;
+    start.load3((cam_pos + cam_at * near_dist).mV);
+    end.load3((cam_pos + cam_at * MAX_FOCUS_DISTANCE).mV);
+    for (S32 i = 0; i <= MAX_SELF_SKIPS; ++i)
+    {
+        hit.clear();
+        LLViewerObject* obj = gPipeline.lineSegmentIntersectInWorld(start, end, false, false, true, false,
+                                                                     nullptr, nullptr, nullptr, &hit);
+        if (!obj)
+        {
+            break;
+        }
+        const LLVector3 hit_pos(hit.getF32ptr());
+        LLVOAvatar* owner = obj->asAvatar() ? obj->asAvatar() : obj->getAvatar();
+        if (owner && owner->isSelf())
+        {
+            start.load3((hit_pos + cam_at * SELF_SKIP_STEP).mV);
+            continue;
+        }
+        focus_distance = (hit_pos - cam_pos) * cam_at;
+        break;
+    }
+
+    // Other avatars: the nearest bone passing close to the view centre
+    for (LLCharacter* character : LLCharacter::sInstances)
+    {
+        LLVOAvatar* avatar = dynamic_cast<LLVOAvatar*>(character);
+        if (!avatar || avatar->isDead() || avatar->isSelf() || avatar->isControlAvatar())
+        {
+            continue;
+        }
+        const LLVector3 to_avatar = avatar->getPositionAgent() - cam_pos;
+        const F32 avatar_along = to_avatar * cam_at;
+        if (avatar_along < -AVATAR_CULL_RADIUS || avatar_along > focus_distance + AVATAR_CULL_RADIUS ||
+            (to_avatar - cam_at * avatar_along).length() > AVATAR_CULL_RADIUS)
+        {
+            continue;
+        }
+        for (LLAvatarJoint* joint : avatar->getSkeleton())
+        {
+            if (!joint || joint->getName() == "mRoot" || joint->getName() == "mScreen")
+            {
+                continue;
+            }
+            const LLVector3 to_joint = joint->getWorldPosition() - cam_pos;
+            const F32 along = to_joint * cam_at;
+            if (along <= near_dist || along >= focus_distance)
+            {
+                continue;
+            }
+            if ((to_joint - cam_at * along).length() < BONE_RADIUS)
+            {
+                focus_distance = along;
+            }
+        }
+    }
+
+    focus_point = cam_pos + cam_at * focus_distance;
+    return true;
+}
+
+//-----------------------------------------------------------------------------
 // updateCamera()
 //-----------------------------------------------------------------------------
 void LLAgentCamera::updateCamera()

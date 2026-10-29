@@ -1112,6 +1112,18 @@
          tool_tip="In mouselook, left click on another avatar's bone to keep looking at it; the mouse no longer turns the view until you click again. Clicking where no bone is under the crosshair works as usual (touch/grab). Scripts that take the left mouse button keep priority."
          top_pad="3"
          width="300" />
+        <check_box
+         control_name="FSImmersiveFPVDoFAutofocus"
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         height="16"
+         label="Depth of field autofocus"
+         layout="topleft"
+         left="40"
+         name="FSImmersiveFPVDoFAutofocus"
+         tool_tip="Depth of field focuses on the tracked bone, otherwise on what is at the centre of the view. HUDs and your own avatar are ignored, other avatars (including mesh bodies) are found by their bones, empty sky focuses at infinity. Needs depth of field enabled in Graphics preferences."
+         top_pad="3"
+         width="300" />
         <text
          follows="left|top"
          type="string"

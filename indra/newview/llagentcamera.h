@@ -121,6 +121,7 @@ public:
     bool            isFPVTracking() const           { return mFPVTrackAvatarID.notNull(); }
     const LLQuaternion& getFPVTrackCorrection() const { return mFPVTrackCorrection; } // Identity when not tracking
     void            stopFPVTracking();
+    bool            getImmersiveFPVFocusPoint(LLVector3& focus_point) const; // DoF autofocus point (agent space); false when not in use
 private:
     void            updateFPVTracking();
     LLUUID          mFPVTrackAvatarID;
