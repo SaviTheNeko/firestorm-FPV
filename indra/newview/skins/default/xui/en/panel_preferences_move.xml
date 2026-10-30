@@ -1040,18 +1040,30 @@
      follows="all"
      label="FPV"
      name="tab-fpv">
+        <text
+         top_pad="10"
+         type="string"
+         length="1"
+         follows="left|top"
+         height="15"
+         layout="topleft"
+         left="15"
+         name="fpv_view_options_label"
+         width="400">
+         First person view options:
+        </text>
         <check_box
+         top_pad="10"
          control_name="FSImmersiveFPV"
          follows="left|top"
          enabled_control="EnableMouselook"
          height="16"
          label="Immersive FPV"
          layout="topleft"
-         left="20"
+         left="30"
          name="FSImmersiveFPV"
-         top="10"
          tool_tip="If enabled, the mouselook camera follows your avatar's animated head (position and rotation). If disabled, the standard mouselook camera is used."
-         width="350" />
+         width="400" />
         <check_box
          control_name="FSImmersiveFPVFollowAnimation"
          enabled_control="FSImmersiveFPV"
@@ -1059,11 +1071,11 @@
          height="16"
          label="Follow head animation"
          layout="topleft"
-         left="40"
+         left="30"
          name="FSImmersiveFPVFollowAnimation"
          tool_tip="The view tilts and turns with your avatar's animated head. Disable to keep the view controlled by the mouse only (the camera still moves with the head position)."
-         top_pad="8"
-         width="300" />
+         top_pad="5"
+         width="400" />
         <check_box
          control_name="FSImmersiveFPVFollowAnimationOnlySitting"
          enabled_control="FSImmersiveFPVFollowAnimation"
@@ -1071,23 +1083,11 @@
          height="16"
          label="Only when sitting on objects"
          layout="topleft"
-         left="60"
+         left="50"
          name="FSImmersiveFPVFollowAnimationOnlySitting"
          tool_tip="Follow head animation only while sitting on an object (beds, chairs and other furniture with their own animations). Standing, walking and sitting on the ground keep the view upright and controlled by the mouse."
          top_pad="3"
-         width="300" />
-        <check_box
-         control_name="FSImmersiveFPVAutoEyeOffset"
-         enabled_control="FSImmersiveFPV"
-         follows="left|top"
-         height="16"
-         label="Auto eye offset"
-         layout="topleft"
-         left="40"
-         name="FSImmersiveFPVAutoEyeOffset"
-         tool_tip="Place the camera between your avatar's eyes. When you look around, the eyes swing around the pivot joint like a real head instead of the camera turning in place."
-         top_pad="5"
-         width="300" />
+         width="400" />
         <check_box
          control_name="FSImmersiveFPVRotateHead"
          enabled_control="FSImmersiveFPV"
@@ -1095,11 +1095,11 @@
          height="16"
          label="Turn head and neck with view"
          layout="topleft"
-         left="40"
+         left="30"
          name="FSImmersiveFPVRotateHead"
          tool_tip="Rotate your avatar's neck and head bones as you look around, so hair and head attachments move with the view. Visible only in your own viewer."
-         top_pad="3"
-         width="300" />
+         top_pad="5"
+         width="400" />
         <check_box
          control_name="FSImmersiveFPVClickTrack"
          enabled_control="FSImmersiveFPV"
@@ -1107,56 +1107,45 @@
          height="16"
          label="Click to track bone"
          layout="topleft"
-         left="40"
+         left="30"
          name="FSImmersiveFPVClickTrack"
          tool_tip="In mouselook, left click on another avatar's bone to keep looking at it; the mouse no longer turns the view until you click again. Clicking where no bone is under the crosshair works as usual (touch/grab). Scripts that take the left mouse button keep priority."
-         top_pad="3"
-         width="300" />
+         top_pad="5"
+         width="400" />
+        <text
+         top_pad="10"
+         type="string"
+         length="1"
+         follows="left|top"
+         height="15"
+         layout="topleft"
+         left="15"
+         name="fpv_eye_options_label"
+         width="400">
+         Eye point options:
+        </text>
         <check_box
-         control_name="FSImmersiveFPVDoFAutofocus"
+         control_name="FSImmersiveFPVAutoEyeOffset"
          enabled_control="FSImmersiveFPV"
          follows="left|top"
          height="16"
-         label="Depth of field autofocus"
+         label="Auto eye offset"
          layout="topleft"
-         left="40"
-         name="FSImmersiveFPVDoFAutofocus"
-         tool_tip="Depth of field focuses on the tracked bone, otherwise on what is at the centre of the view. HUDs and your own avatar are ignored, other avatars (including mesh bodies) are found by their bones, empty sky focuses at infinity. Needs depth of field enabled in Graphics preferences."
-         top_pad="3"
-         width="300" />
-        <check_box
-         control_name="FSImmersiveFPVDoFFocusSelf"
-         enabled_control="FSImmersiveFPVDoFAutofocus"
-         follows="left|top"
-         height="16"
-         label="Focus on your own body"
-         layout="topleft"
-         left="60"
-         name="FSImmersiveFPVDoFFocusSelf"
-         tool_tip="Autofocus also focuses on your own body and attachments when you look at them, for example down at your hands or legs. Your head and what is closer than it are still ignored."
-         top_pad="3"
-         width="280" />
-        <check_box
-         control_name="FSDoFOnlyFirstPerson"
-         follows="left|top"
-         height="16"
-         label="Depth of field only in first person"
-         layout="topleft"
-         left="40"
-         name="FSDoFOnlyFirstPerson"
-         tool_tip="Depth of field is rendered only in first person (mouselook), other camera modes stay sharp. Needs depth of field enabled in Graphics preferences."
-         top_pad="3"
-         width="300" />
+         left="30"
+         name="FSImmersiveFPVAutoEyeOffset"
+         tool_tip="Place the camera between your avatar's eyes. When you look around, the eyes swing around the pivot joint like a real head instead of the camera turning in place."
+         top_pad="10"
+         width="400" />
         <text
          follows="left|top"
          type="string"
          length="1"
          height="10"
          layout="topleft"
-         left="40"
+         left="35"
          name="FSImmersiveFPVPivot_lbl"
-         top_pad="10"
-         width="125">
+         top_pad="4"
+         width="150">
             Rotation pivot:
         </text>
         <combo_box
@@ -1164,8 +1153,8 @@
          enabled_control="FSImmersiveFPV"
          height="23"
          layout="topleft"
-         left_pad="5"
-         top_delta="-4"
+         left_pad="10"
+         top_delta="-6"
          name="FSImmersiveFPVPivot"
          tool_tip="Joint the eye point rotates around when you look around. Neck gives a longer, more natural arc; with &quot;Turn head and neck with view&quot; the neck takes half of the turn."
          width="100">
@@ -1188,16 +1177,16 @@
          increment="0.01"
          initial_value="0"
          layout="topleft"
-         label="Offset X (forward)"
-         label_width="130"
-         left="40"
+         label="Offset X (forward):"
+         label_width="150"
+         left="35"
          max_val="1"
          min_val="-1"
          name="FSImmersiveFPVOffsetX"
          show_text="true"
          tool_tip="Fine offset of the Immersive FPV eye point, in metres, relative to the view direction. Added on top of the auto eye offset."
-         top_pad="10"
-         width="305" />
+         top_pad="5"
+         width="360" />
         <button
          enabled_control="FSImmersiveFPV"
          follows="left|top"
@@ -1222,16 +1211,16 @@
          increment="0.01"
          initial_value="0"
          layout="topleft"
-         label="Offset Y (left)"
-         label_width="130"
-         left="40"
+         label="Offset Y (left):"
+         label_width="150"
+         left="35"
          max_val="1"
          min_val="-1"
          name="FSImmersiveFPVOffsetY"
          show_text="true"
          tool_tip="Fine offset of the Immersive FPV eye point, in metres, relative to the view direction. Added on top of the auto eye offset."
          top_pad="5"
-         width="305" />
+         width="360" />
         <button
          enabled_control="FSImmersiveFPV"
          follows="left|top"
@@ -1256,16 +1245,16 @@
          increment="0.01"
          initial_value="0"
          layout="topleft"
-         label="Offset Z (up)"
-         label_width="130"
-         left="40"
+         label="Offset Z (up):"
+         label_width="150"
+         left="35"
          max_val="1"
          min_val="-1"
          name="FSImmersiveFPVOffsetZ"
          show_text="true"
          tool_tip="Fine offset of the Immersive FPV eye point, in metres, relative to the view direction. Added on top of the auto eye offset."
          top_pad="5"
-         width="305" />
+         width="360" />
         <button
          enabled_control="FSImmersiveFPV"
          follows="left|top"
@@ -1290,16 +1279,16 @@
          increment="0.005"
          initial_value="0.1"
          layout="topleft"
-         label="Near clip (m)"
-         label_width="130"
-         left="40"
+         label="Near clip (m):"
+         label_width="150"
+         left="35"
          max_val="0.1"
          min_val="0.01"
          name="FSImmersiveFPVNearClip"
          show_text="true"
          tool_tip="Distance at which nearby geometry (e.g. your own head) stops being drawn in Immersive FPV. Lower values clip later but may cause flickering (z-fighting) on distant surfaces. Default 0.1."
-         top_pad="10"
-         width="305" />
+         top_pad="5"
+         width="360" />
         <button
          enabled_control="FSImmersiveFPV"
          follows="left|top"
@@ -1314,6 +1303,53 @@
              function="ResetControl"
              parameter="FSImmersiveFPVNearClip"/>
         </button>
+        <text
+         top_pad="10"
+         type="string"
+         length="1"
+         follows="left|top"
+         height="15"
+         layout="topleft"
+         left="15"
+         name="fpv_dof_options_label"
+         width="400">
+         Depth of field options:
+        </text>
+        <check_box
+         control_name="FSImmersiveFPVDoFAutofocus"
+         enabled_control="FSImmersiveFPV"
+         follows="left|top"
+         height="16"
+         label="Depth of field autofocus"
+         layout="topleft"
+         left="30"
+         name="FSImmersiveFPVDoFAutofocus"
+         tool_tip="Depth of field focuses on the tracked bone, otherwise on what is at the centre of the view. HUDs and your own avatar are ignored, other avatars (including mesh bodies) are found by their bones, empty sky focuses at infinity. Needs depth of field enabled in Graphics preferences."
+         top_pad="10"
+         width="400" />
+        <check_box
+         control_name="FSImmersiveFPVDoFFocusSelf"
+         enabled_control="FSImmersiveFPVDoFAutofocus"
+         follows="left|top"
+         height="16"
+         label="Focus on your own body"
+         layout="topleft"
+         left="50"
+         name="FSImmersiveFPVDoFFocusSelf"
+         tool_tip="Autofocus also focuses on your own body and attachments when you look at them, for example down at your hands or legs. Your head and what is closer than it are still ignored."
+         top_pad="3"
+         width="400" />
+        <check_box
+         control_name="FSDoFOnlyFirstPerson"
+         follows="left|top"
+         height="16"
+         label="Depth of field only in first person"
+         layout="topleft"
+         left="30"
+         name="FSDoFOnlyFirstPerson"
+         tool_tip="Depth of field is rendered only in first person (mouselook), other camera modes stay sharp. Needs depth of field enabled in Graphics preferences."
+         top_pad="5"
+         width="400" />
     </panel>
 </tab_container>
 </panel>
