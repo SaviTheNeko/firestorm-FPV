@@ -1611,13 +1611,21 @@ bool LLAgentCamera::getImmersiveFPVFocusPoint(LLVector3& focus_point) const
         return false;
     }
 
+    const F32 MIN_FOCUS_DISTANCE = 0.1f;
+    const F32 BONE_SURFACE_OFFSET = 0.05f; // bones lie inside the body, focus on its near surface
+
+    const LLViewerCamera* camera = LLViewerCamera::getInstance();
+    const LLVector3 cam_pos = camera->getOrigin();
+    const LLVector3 cam_at = camera->getAtAxis();
+
     if (isFPVTracking())
     {
         LLVOAvatar* avatar = dynamic_cast<LLVOAvatar*>(gObjectList.findObject(mFPVTrackAvatarID));
         LLJoint* joint = (avatar && !avatar->isDead()) ? avatar->getJoint(mFPVTrackJointName) : nullptr;
         if (joint)
         {
-            focus_point = joint->getWorldPosition();
+            const F32 along = (joint->getWorldPosition() - cam_pos) * cam_at;
+            focus_point = cam_pos + cam_at * llmax(along - BONE_SURFACE_OFFSET, MIN_FOCUS_DISTANCE);
             return true;
         }
     }
@@ -1628,9 +1636,6 @@ bool LLAgentCamera::getImmersiveFPVFocusPoint(LLVector3& focus_point) const
     const F32 BONE_RADIUS = 0.15f;       // rough body thickness around a bone
     const F32 AVATAR_CULL_RADIUS = 2.5f; // farther from the ray than this, no bone can be near it
 
-    const LLViewerCamera* camera = LLViewerCamera::getInstance();
-    const LLVector3 cam_pos = camera->getOrigin();
-    const LLVector3 cam_at = camera->getAtAxis();
     const F32 near_dist = camera->getNear();
     F32 focus_distance = MAX_FOCUS_DISTANCE;
 
@@ -1687,12 +1692,12 @@ bool LLAgentCamera::getImmersiveFPVFocusPoint(LLVector3& focus_point) const
             }
             if ((to_joint - cam_at * along).length() < BONE_RADIUS)
             {
-                focus_distance = along;
+                focus_distance = along - BONE_SURFACE_OFFSET;
             }
         }
     }
 
-    focus_point = cam_pos + cam_at * focus_distance;
+    focus_point = cam_pos + cam_at * llmax(focus_distance, MIN_FOCUS_DISTANCE);
     return true;
 }
 

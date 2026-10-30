@@ -8696,13 +8696,19 @@ bool LLPipeline::renderSnapshotFrame(LLRenderTarget* src, LLRenderTarget* dst)
 }
 // </FS:Beq>
 
+bool LLPipeline::isDoFEnabledForCamera()
+{
+    static LLCachedControl<bool> only_first_person(gSavedSettings, "FSDoFOnlyFirstPerson");
+    return RenderDepthOfField && (!only_first_person || gAgentCamera.cameraMouselook());
+}
+
 void LLPipeline::renderDoF(LLRenderTarget* src, LLRenderTarget* dst)
 {
     LL_PROFILE_GPU_ZONE("dof");
     {
         sDoFEnabled = // <FS:Beq/> // FIRE-32023 Render focus point
             (RenderDepthOfFieldInEditMode || !LLToolMgr::getInstance()->inBuildMode()) &&
-            RenderDepthOfField &&
+            isDoFEnabledForCamera() &&
             !gCubeSnapshot;
 
         gViewerWindow->setup3DViewport();
@@ -8717,6 +8723,7 @@ void LLPipeline::renderDoF(LLRenderTarget* src, LLRenderTarget* dst)
             static F32 transition_time = 1.f;
 
             LLVector3 focus_point;
+            bool fpv_autofocus = false;
 
             // <FS:Beq> FIRE-16728 focus point lock & free focus DoF - based on a feature developed by NiranV Dean
             
@@ -8746,6 +8753,7 @@ void LLPipeline::renderDoF(LLRenderTarget* src, LLRenderTarget* dst)
             {
                 if (gAgentCamera.getImmersiveFPVFocusPoint(focus_point))
                 { // Immersive FPV autofocus: tracked bone or what lies at the view centre
+                    fpv_autofocus = true;
                 }
                 else if (LLViewerJoystick::getInstance()->getOverrideCamera() || LLPipeline::FSFocusPointFollowsPointer) // <FS:Beq/> FIRE-16728 Add free aim mouse and focus lock
                 { // focus on point under cursor
@@ -8830,6 +8838,16 @@ void LLPipeline::renderDoF(LLRenderTarget* src, LLRenderTarget* dst)
             F32 screen_to_target_scale_factor = (F32)gViewerWindow->getWindowHeightRaw()/dst->getHeight();
             F32 adj_COF = CameraMaxCoF / screen_to_target_scale_factor;
             // </FS:Beq>
+            F32 tan_pixel_angle = tanf(1.f / LLDrawable::sCurPixelAngle) * screen_to_target_scale_factor;
+            if (fpv_autofocus)
+            { // Blur grows as 1/focus distance, so a close focus would blur everything behind it at
+              // the maximum, and even the subject itself. Stop the lens down so that only infinity reaches it.
+                const F32 infinity_blur = 1.414f * (focal_length / fnumber / 1000.f) / (tan_pixel_angle * current_distance);
+                if (infinity_blur > adj_COF)
+                {
+                    blur_constant *= adj_COF / infinity_blur;
+                }
+            }
             { // build diffuse+bloom+CoF
                 mRT->deferredLight.bindTarget();
 
@@ -8845,7 +8863,7 @@ void LLPipeline::renderDoF(LLRenderTarget* src, LLRenderTarget* dst)
                 gDeferredCoFProgram.uniform1f(LLShaderMgr::DOF_BLUR_CONSTANT, blur_constant);
                 // <FS:Beq> FIRE-13989 DOF should be equivalent in all resolutions of the same rendered image
                 // gDeferredCoFProgram.uniform1f(LLShaderMgr::DOF_TAN_PIXEL_ANGLE, tanf(1.f / LLDrawable::sCurPixelAngle));
-                gDeferredCoFProgram.uniform1f(LLShaderMgr::DOF_TAN_PIXEL_ANGLE, tanf(1.f / LLDrawable::sCurPixelAngle) * screen_to_target_scale_factor);
+                gDeferredCoFProgram.uniform1f(LLShaderMgr::DOF_TAN_PIXEL_ANGLE, tan_pixel_angle);
                 // </FS:Beq>
                 gDeferredCoFProgram.uniform1f(LLShaderMgr::DOF_MAGNIFICATION, magnification);
                 // <FS:Beq> FIRE-13989 DOF should be equivalent in all resolutions of the same rendered image
@@ -8986,7 +9004,7 @@ void LLPipeline::renderFinalize()
     glViewport(gGLViewport[0], gGLViewport[1], gGLViewport[2], gGLViewport[3]);
 
     if((RenderDepthOfFieldInEditMode || !LLToolMgr::getInstance()->inBuildMode()) &&
-        RenderDepthOfField &&
+        isDoFEnabledForCamera() &&
         !gCubeSnapshot)
     {
         renderDoF(sourceBuffer, targetBuffer);

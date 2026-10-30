@@ -1124,6 +1124,17 @@
          tool_tip="Depth of field focuses on the tracked bone, otherwise on what is at the centre of the view. HUDs and your own avatar are ignored, other avatars (including mesh bodies) are found by their bones, empty sky focuses at infinity. Needs depth of field enabled in Graphics preferences."
          top_pad="3"
          width="300" />
+        <check_box
+         control_name="FSDoFOnlyFirstPerson"
+         follows="left|top"
+         height="16"
+         label="Depth of field only in first person"
+         layout="topleft"
+         left="40"
+         name="FSDoFOnlyFirstPerson"
+         tool_tip="Depth of field is rendered only in first person (mouselook), other camera modes stay sharp. Needs depth of field enabled in Graphics preferences."
+         top_pad="3"
+         width="300" />
         <text
          follows="left|top"
          type="string"
