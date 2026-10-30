@@ -1125,6 +1125,18 @@
          top_pad="3"
          width="300" />
         <check_box
+         control_name="FSImmersiveFPVDoFFocusSelf"
+         enabled_control="FSImmersiveFPVDoFAutofocus"
+         follows="left|top"
+         height="16"
+         label="Focus on your own body"
+         layout="topleft"
+         left="60"
+         name="FSImmersiveFPVDoFFocusSelf"
+         tool_tip="Autofocus also focuses on your own body and attachments when you look at them, for example down at your hands or legs. Your head and what is closer than it are still ignored."
+         top_pad="3"
+         width="280" />
+        <check_box
          control_name="FSDoFOnlyFirstPerson"
          follows="left|top"
          height="16"

@@ -1601,6 +1601,8 @@ void LLAgentCamera::updateFPVTracking()
 // avatar with its attachments (the eye point sits inside the head), finds
 // other avatars by their bones (so mesh bodies count without a costly rigged
 // raycast), and focuses at infinity when the centre ray hits nothing.
+// With FSImmersiveFPVDoFFocusSelf the own body counts too, except for what is
+// too close to the eye point to be anything but the head.
 //-----------------------------------------------------------------------------
 bool LLAgentCamera::getImmersiveFPVFocusPoint(LLVector3& focus_point) const
 {
@@ -1635,6 +1637,9 @@ bool LLAgentCamera::getImmersiveFPVFocusPoint(LLVector3& focus_point) const
     const S32 MAX_SELF_SKIPS = 4;
     const F32 BONE_RADIUS = 0.15f;       // rough body thickness around a bone
     const F32 AVATAR_CULL_RADIUS = 2.5f; // farther from the ray than this, no bone can be near it
+    const F32 MIN_SELF_DISTANCE = 0.25f; // closer than this, the own avatar is the head and neck
+
+    static LLCachedControl<bool> focus_self(gSavedSettings, "FSImmersiveFPVDoFFocusSelf");
 
     const F32 near_dist = camera->getNear();
     F32 focus_distance = MAX_FOCUS_DISTANCE;
@@ -1654,7 +1659,7 @@ bool LLAgentCamera::getImmersiveFPVFocusPoint(LLVector3& focus_point) const
         }
         const LLVector3 hit_pos(hit.getF32ptr());
         LLVOAvatar* owner = obj->asAvatar() ? obj->asAvatar() : obj->getAvatar();
-        if (owner && owner->isSelf())
+        if (owner && owner->isSelf() && (!focus_self || (hit_pos - cam_pos) * cam_at < MIN_SELF_DISTANCE))
         {
             start.load3((hit_pos + cam_at * SELF_SKIP_STEP).mV);
             continue;
@@ -1663,14 +1668,16 @@ bool LLAgentCamera::getImmersiveFPVFocusPoint(LLVector3& focus_point) const
         break;
     }
 
-    // Other avatars: the nearest bone passing close to the view centre
+    // Avatars: the nearest bone passing close to the view centre
     for (LLCharacter* character : LLCharacter::sInstances)
     {
         LLVOAvatar* avatar = dynamic_cast<LLVOAvatar*>(character);
-        if (!avatar || avatar->isDead() || avatar->isSelf() || avatar->isControlAvatar())
+        if (!avatar || avatar->isDead() || (avatar->isSelf() && !focus_self) || avatar->isControlAvatar())
         {
             continue;
         }
+        const bool is_self = avatar->isSelf();
+        const F32 min_along = is_self ? MIN_SELF_DISTANCE : near_dist;
         const LLVector3 to_avatar = avatar->getPositionAgent() - cam_pos;
         const F32 avatar_along = to_avatar * cam_at;
         if (avatar_along < -AVATAR_CULL_RADIUS || avatar_along > focus_distance + AVATAR_CULL_RADIUS ||
@@ -1684,9 +1691,13 @@ bool LLAgentCamera::getImmersiveFPVFocusPoint(LLVector3& focus_point) const
             {
                 continue;
             }
+            if (is_self && joint->getSupport() != LLJoint::SUPPORT_BASE)
+            { // own wing, tail, hair and such bones stay in place even when the body does not use them
+                continue;
+            }
             const LLVector3 to_joint = joint->getWorldPosition() - cam_pos;
             const F32 along = to_joint * cam_at;
-            if (along <= near_dist || along >= focus_distance)
+            if (along <= min_along || along >= focus_distance)
             {
                 continue;
             }
