@@ -1339,6 +1339,40 @@
          tool_tip="Autofocus also focuses on your own body and attachments when you look at them, for example down at your hands or legs. Your head and what is closer than it are still ignored."
          top_pad="3"
          width="400" />
+        <slider
+         can_edit_text="true"
+         control_name="FSImmersiveFPVDoFBoneOffset"
+         decimal_digits="2"
+         enabled_control="FSImmersiveFPVDoFAutofocus"
+         follows="left|top"
+         height="16"
+         increment="0.01"
+         initial_value="0.05"
+         layout="topleft"
+         label="Bone focus offset (m):"
+         label_width="135"
+         left="50"
+         max_val="0.25"
+         min_val="0"
+         name="FSImmersiveFPVDoFBoneOffset"
+         show_text="true"
+         tool_tip="How far in front of a bone, towards the camera, the autofocus focuses. Bones lie inside the body, so this should match the distance to the visible surface. Increase it if the body stays blurry on thick parts or large avatars. Default 0.05."
+         top_pad="5"
+         width="345" />
+        <button
+         enabled_control="FSImmersiveFPVDoFAutofocus"
+         follows="left|top"
+         name="Def_FSImmersiveFPVDoFBoneOffset"
+         height="17"
+         label="D"
+         layout="topleft"
+         left_pad="3"
+         width="17"
+         tool_tip="Reset to the default value.">
+            <button.commit_callback
+             function="ResetControl"
+             parameter="FSImmersiveFPVDoFBoneOffset"/>
+        </button>
         <check_box
          control_name="FSDoFOnlyFirstPerson"
          follows="left|top"

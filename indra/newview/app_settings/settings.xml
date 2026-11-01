@@ -23607,6 +23607,17 @@ Change of this parameter will affect the layout of buttons in notification toast
         <key>Value</key>
         <integer>0</integer>
     </map>
+    <key>FSImmersiveFPVDoFBoneOffset</key>
+    <map>
+        <key>Comment</key>
+        <string>Immersive FPV: depth of field autofocus on a bone focuses this far in front of it, towards the camera, in metres (0..0.25), since bones lie inside the body and the visible surface is closer.</string>
+        <key>Persist</key>
+        <integer>1</integer>
+        <key>Type</key>
+        <string>F32</string>
+        <key>Value</key>
+        <real>0.05</real>
+    </map>
     <key>FSImmersiveFPVFollowAnimation</key>
     <map>
         <key>Comment</key>

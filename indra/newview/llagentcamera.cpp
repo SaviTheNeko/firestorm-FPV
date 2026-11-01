@@ -1614,7 +1614,7 @@ bool LLAgentCamera::getImmersiveFPVFocusPoint(LLVector3& focus_point) const
     }
 
     const F32 MIN_FOCUS_DISTANCE = 0.1f;
-    const F32 BONE_SURFACE_OFFSET = 0.05f; // bones lie inside the body, focus on its near surface
+    static LLCachedControl<F32> bone_surface_offset(gSavedSettings, "FSImmersiveFPVDoFBoneOffset"); // bones lie inside the body, focus on its near surface
 
     const LLViewerCamera* camera = LLViewerCamera::getInstance();
     const LLVector3 cam_pos = camera->getOrigin();
@@ -1627,7 +1627,7 @@ bool LLAgentCamera::getImmersiveFPVFocusPoint(LLVector3& focus_point) const
         if (joint)
         {
             const F32 along = (joint->getWorldPosition() - cam_pos) * cam_at;
-            focus_point = cam_pos + cam_at * llmax(along - BONE_SURFACE_OFFSET, MIN_FOCUS_DISTANCE);
+            focus_point = cam_pos + cam_at * llmax(along - bone_surface_offset, MIN_FOCUS_DISTANCE);
             return true;
         }
     }
@@ -1703,7 +1703,7 @@ bool LLAgentCamera::getImmersiveFPVFocusPoint(LLVector3& focus_point) const
             }
             if ((to_joint - cam_at * along).length() < BONE_RADIUS)
             {
-                focus_distance = along - BONE_SURFACE_OFFSET;
+                focus_distance = along - bone_surface_offset;
             }
         }
     }
