@@ -1112,6 +1112,40 @@
          tool_tip="In mouselook, left click on another avatar's bone to keep looking at it; the mouse no longer turns the view until you click again. Clicking where no bone is under the crosshair works as usual (touch/grab). Scripts that take the left mouse button keep priority."
          top_pad="5"
          width="400" />
+        <slider
+         can_edit_text="true"
+         control_name="FSImmersiveFPVTrackSmoothing"
+         decimal_digits="2"
+         enabled_control="FSImmersiveFPVClickTrack"
+         follows="left|top"
+         height="16"
+         increment="0.01"
+         initial_value="0.15"
+         layout="topleft"
+         label="Tracking smoothing (s):"
+         label_width="135"
+         left="50"
+         max_val="0.3"
+         min_val="0"
+         name="FSImmersiveFPVTrackSmoothing"
+         show_text="true"
+         tool_tip="Smooths the camera while tracking a bone: the time in seconds for the view to cover half of the way to the bone. Higher values turn the view more softly but let it lag behind a moving bone. 0 keeps the bone exactly centred. Default 0.15."
+         top_pad="3"
+         width="345" />
+        <button
+         enabled_control="FSImmersiveFPVClickTrack"
+         follows="left|top"
+         name="Def_FSImmersiveFPVTrackSmoothing"
+         height="17"
+         label="D"
+         layout="topleft"
+         left_pad="3"
+         width="17"
+         tool_tip="Reset to the default value.">
+            <button.commit_callback
+             function="ResetControl"
+             parameter="FSImmersiveFPVTrackSmoothing"/>
+        </button>
         <text
          top_pad="10"
          type="string"

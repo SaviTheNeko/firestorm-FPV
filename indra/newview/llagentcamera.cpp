@@ -1434,7 +1434,8 @@ static void set_fpv_mouselook_direction(LLVector3 forward)
 // centre (by angle). While tracking, the mouse does not turn the view; each
 // frame the mouselook frame is aimed (upright, as the mouse would) so that the
 // view with the head animation on top points at the bone, and a small
-// correction rotation centres it exactly, keeping the roll of the head/body.
+// correction rotation centres it, keeping the roll of the head/body. The aim is
+// smoothed by FSImmersiveFPVTrackSmoothing; at 0 the bone stays exactly centred.
 // The correction is recomputed from scratch every frame, so no twist
 // accumulates, and the frame turns along the shortest path (over the vertical
 // rather than spinning its heading), so it never flips.
@@ -1508,6 +1509,9 @@ bool LLAgentCamera::handleFPVTrackClick()
     mFPVTrackAvatarID = best_avatar_id;
     mFPVTrackJointName = best_joint_name;
     mFPVTrackCorrection = LLQuaternion::DEFAULT;
+    // Smoothing starts from the current view, so the view eases onto the bone.
+    mFPVTrackSmoothDir = cam_at;
+    mFPVTrackSmoothUp = LLViewerCamera::getInstance()->getUpAxis();
     LL_INFOS("ImmersiveFPV") << "Tracking bone " << mFPVTrackJointName << " of avatar " << mFPVTrackAvatarID << LL_ENDL;
     return true;
 }
@@ -1565,32 +1569,49 @@ void LLAgentCamera::updateFPVTracking()
         return;
     }
 
+    // Smooth the view direction towards the bone. At 0 there is no smoothing at
+    // all: the direction and up below are taken as they are.
+    static LLCachedControl<F32> track_smoothing(gSavedSettings, "FSImmersiveFPVTrackSmoothing");
+    const bool smooth = track_smoothing > 0.f;
+    const F32 smooth_factor = smooth ? LLSmoothInterpolation::getInterpolant(llmin((F32)track_smoothing, 0.3f), false) : 1.f;
+    if (smooth)
+    {
+        mFPVTrackSmoothDir = lerp(mFPVTrackSmoothDir, to_target, smooth_factor);
+    }
+    if (!smooth || mFPVTrackSmoothDir.normVec() < 1e-4f) // the latter: the bone jumped to exactly behind the view
+    {
+        mFPVTrackSmoothDir = to_target;
+    }
+
     // Aim the mouselook frame so that, with the head animation on top, the view
-    // points at the bone (the animation can turn the head far from the frame,
-    // e.g. lying down). Then centre the bone exactly with the shortest arc from
-    // the normal view onto it; that residual is only non-zero where the frame
-    // heading is held (nearly straight up/down) and stays small.
-    LLVector3 frame_dir = to_target;
+    // points along the smoothed direction (the animation can turn the head far
+    // from the frame, e.g. lying down). Then the correction below makes the view
+    // match it exactly; that residual is only non-zero where the frame heading
+    // is held (nearly straight up/down) and stays small.
+    LLVector3 frame_dir = mFPVTrackSmoothDir;
     if (immersiveFPVFollowsAnimation() && gAgentAvatarp->mImmersiveFPVAnimValid)
     {
         frame_dir = frame_dir * ~gAgentAvatarp->mImmersiveFPVAnimRot;
     }
     set_fpv_mouselook_direction(frame_dir);
-    // Correction: look straight at the bone, with the view's up taken from the
-    // normal view (head and body, including their animation). The roll then
-    // always comes from the avatar and does not depend on how large the
-    // correction is (a shortest arc would add roll that grows with it).
+    // Correction: look along the smoothed direction, with the view's up taken
+    // from the normal view (head and body, including their animation) and
+    // smoothed the same way. The roll then always comes from the avatar and does
+    // not depend on how large the correction is (a shortest arc would add roll
+    // that grows with it).
     const LLQuaternion base_rot = get_immersive_fpv_base_rotation();
-    LLVector3 left = (LLVector3::z_axis * base_rot) % to_target;
+    const LLVector3 base_up = LLVector3::z_axis * base_rot;
+    mFPVTrackSmoothUp = smooth ? lerp(mFPVTrackSmoothUp, base_up, smooth_factor) : base_up;
+    LLVector3 left = mFPVTrackSmoothUp % mFPVTrackSmoothDir;
     if (left.normVec() > 1e-4f)
     {
-        const LLVector3 up = to_target % left;
-        mFPVTrackCorrection = ~base_rot * LLQuaternion(to_target, left, up);
+        const LLVector3 up = mFPVTrackSmoothDir % left;
+        mFPVTrackCorrection = ~base_rot * LLQuaternion(mFPVTrackSmoothDir, left, up);
         mFPVTrackCorrection.normalize();
     }
     else
     {
-        mFPVTrackCorrection.shortestArc(LLVector3::x_axis * base_rot, to_target);
+        mFPVTrackCorrection.shortestArc(LLVector3::x_axis * base_rot, mFPVTrackSmoothDir);
     }
 }
 

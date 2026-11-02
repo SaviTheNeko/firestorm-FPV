@@ -116,7 +116,7 @@ public:
     // FPV bone tracking: click another avatar's bone in mouselook to keep the view on it.
     // While tracking, the mouselook frame is aimed at the bone instead of following
     // the mouse, and a per-frame correction (applied on top of the normal view)
-    // keeps the bone exactly centred.
+    // keeps the view on the bone, smoothed by FSImmersiveFPVTrackSmoothing.
     bool            handleFPVTrackClick();          // Starts/stops tracking; true if the click was consumed
     bool            isFPVTracking() const           { return mFPVTrackAvatarID.notNull(); }
     const LLQuaternion& getFPVTrackCorrection() const { return mFPVTrackCorrection; } // Identity when not tracking
@@ -127,6 +127,8 @@ private:
     LLUUID          mFPVTrackAvatarID;
     std::string     mFPVTrackJointName;
     LLQuaternion    mFPVTrackCorrection;            // Agent space, applied after the view rotation; recomputed every frame
+    LLVector3       mFPVTrackSmoothDir;             // Smoothed view direction while tracking, agent space
+    LLVector3       mFPVTrackSmoothUp;              // Smoothed view up while tracking, agent space
 public:
     void            resetCamera();                  // Slam camera into its default position
     void            updateLastCamera();             // Set last camera to current camera

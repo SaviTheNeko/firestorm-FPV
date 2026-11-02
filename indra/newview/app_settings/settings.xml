@@ -23574,6 +23574,17 @@ Change of this parameter will affect the layout of buttons in notification toast
         <key>Value</key>
         <integer>0</integer>
     </map>
+    <key>FSImmersiveFPVTrackSmoothing</key>
+    <map>
+        <key>Comment</key>
+        <string>Immersive FPV: smoothing of the camera while tracking a bone, as a half-life in seconds (0..0.3). Higher values turn the view more softly but let it lag behind a moving bone. 0 keeps the bone exactly centred.</string>
+        <key>Persist</key>
+        <integer>1</integer>
+        <key>Type</key>
+        <string>F32</string>
+        <key>Value</key>
+        <real>0.15</real>
+    </map>
     <key>FSImmersiveFPVDoFAutofocus</key>
     <map>
         <key>Comment</key>
