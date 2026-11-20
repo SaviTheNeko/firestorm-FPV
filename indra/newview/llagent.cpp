@@ -2577,6 +2577,12 @@ std::ostream& operator<<(std::ostream &s, const LLAgent &agent)
 //-----------------------------------------------------------------------------
 bool LLAgent::needsRenderAvatar()
 {
+    // <FS> FPV camera window: an outside camera always sees the own avatar
+    if (LLPipeline::sFPVCameraRender)
+    {
+        return mOutfitChosen && !gRlvHandler.hasBehaviour(RLV_BHVR_SHOWSELF);
+    }
+    // </FS>
 //  if (gAgentCamera.cameraMouselook() && !LLVOAvatar::sVisibleInFirstPerson)
 // [RLVa:KB] - Checked: RLVa-2.0.2
     if ( (gAgentCamera.cameraMouselook() && !LLVOAvatar::sVisibleInFirstPerson) || (gRlvHandler.hasBehaviour(RLV_BHVR_SHOWSELF)) )
@@ -2591,6 +2597,12 @@ bool LLAgent::needsRenderAvatar()
 // true if we need to render your own avatar's head.
 bool LLAgent::needsRenderHead()
 {
+    // <FS> FPV camera window: an outside camera always sees the own head
+    if (LLPipeline::sFPVCameraRender)
+    {
+        return !gRlvHandler.hasBehaviour(RLV_BHVR_SHOWSELF) && !gRlvHandler.hasBehaviour(RLV_BHVR_SHOWSELFHEAD);
+    }
+    // </FS>
 // [RLVa:KB] - Checked: RLVa-2.0.2
     return ((LLVOAvatar::sVisibleInFirstPerson && LLPipeline::sReflectionRender) || (mShowAvatar && !gAgentCamera.cameraMouselook())) && (!gRlvHandler.hasBehaviour(RLV_BHVR_SHOWSELFHEAD));
 // [/RLVa:KB]

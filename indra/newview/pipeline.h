@@ -703,6 +703,7 @@ public:
     // </FS:Beq>
     static S32              sVisibleLightCount;
     static bool             sRenderingHUDs;
+    static bool             sFPVCameraRender; // <FS> rendering the FPV camera window, show the own head
     static F32              sDistortionWaterClipPlaneMargin;
     static F32              sVolumeSAFrame;
 

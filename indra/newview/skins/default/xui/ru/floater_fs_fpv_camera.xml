@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<floater name="fs_fpv_camera" title="FPV камера">
+  <string name="status_no_camera">Наденьте объект с названием "fpv_camera", чтобы видеть его камеру.</string>
+  <slider label="Угол обзора" name="fov_slider"/>
+  <check_box label="Тени" name="shadows_check"/>
+</floater>

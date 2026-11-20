@@ -134,6 +134,7 @@ set(viewer_SOURCE_FILES
     fsfloaternearbychat.cpp
     fsfloaterpartialinventory.cpp
     fsfloaterplacedetails.cpp
+    fsfloaterfpvcamera.cpp
     fsfloaterposer.cpp
     fsfloaterposestand.cpp
     fsfloaterprotectedfolders.cpp
@@ -1002,6 +1003,7 @@ set(viewer_HEADER_FILES
     fsfloateravataralign.h
     fsfloaterpartialinventory.h
     fsfloaterplacedetails.h
+    fsfloaterfpvcamera.h
     fsfloaterposer.h
     fsfloaterposestand.h
     fsfloaterprotectedfolders.h

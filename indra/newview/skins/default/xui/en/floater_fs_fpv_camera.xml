@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<floater
+ can_resize="true"
+ height="300"
+ layout="topleft"
+ min_height="150"
+ min_width="200"
+ name="fs_fpv_camera"
+ save_rect="true"
+ save_visibility="true"
+ single_instance="true"
+ title="FPV Camera"
+ width="400">
+  <string name="status_no_camera">Attach an object named "fpv_camera" to see its view.</string>
+  <view
+   follows="all"
+   height="252"
+   layout="topleft"
+   left="2"
+   mouse_opaque="false"
+   name="camera_view"
+   top="18"
+   width="396" />
+  <text
+   follows="left|top|right"
+   halign="center"
+   height="32"
+   layout="topleft"
+   left="10"
+   name="status_text"
+   top="30"
+   word_wrap="true"
+   width="380" />
+  <slider
+   control_name="FSFPVCameraFOV"
+   decimal_digits="0"
+   follows="left|bottom|right"
+   height="16"
+   increment="1"
+   initial_value="60"
+   label="Field of view"
+   label_width="90"
+   layout="topleft"
+   left="10"
+   max_val="120"
+   min_val="10"
+   name="fov_slider"
+   top="276"
+   width="260" />
+  <check_box
+   control_name="FSFPVCameraShadows"
+   follows="right|bottom"
+   height="16"
+   label="Shadows"
+   layout="topleft"
+   left="290"
+   name="shadows_check"
+   top="276"
+   width="100" />
+</floater>

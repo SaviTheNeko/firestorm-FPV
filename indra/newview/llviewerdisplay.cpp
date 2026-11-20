@@ -103,6 +103,7 @@
 // </FS:PP>
 
 #include <filesystem>
+#include "fsfloaterfpvcamera.h" // <FS> FPV camera window
 #include <iomanip>
 #include <sstream>
 
@@ -856,6 +857,14 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
             gPipeline.mHeroProbeManager.update();
             gPipeline.mHeroProbeManager.renderProbes();
         }
+
+        // <FS> FPV camera window, rendered before the main scene like the hero probes
+        if (!gSnapshot)
+        {
+            LL_PROFILE_ZONE_NAMED_CATEGORY_DISPLAY("FPV camera window");
+            FSFloaterFPVCamera::renderAll();
+        }
+        // </FS>
 
         LL_PROFILE_ZONE_NAMED_CATEGORY_DISPLAY("display - 1");
         LLAppViewer::instance()->pingMainloopTimeout("Display:Update");

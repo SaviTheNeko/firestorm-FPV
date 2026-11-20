@@ -171,6 +171,7 @@ public:
 private:
     friend class LLPipeline;
     friend class LLHeroProbeManager;
+    friend class FSFloaterFPVCamera; // <FS> FPV camera window renders with the radiance pass flag
 
     // initialize mCubeFree array to default values
     void initCubeFree();
