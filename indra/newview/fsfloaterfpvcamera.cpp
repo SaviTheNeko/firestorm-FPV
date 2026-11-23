@@ -27,6 +27,7 @@
 
 #include "llagent.h"
 #include "llagentcamera.h"
+#include "llcontrolavatar.h"
 #include "llenvironment.h"
 #include "llfloaterreg.h"
 #include "llinventorymodel.h"
@@ -227,6 +228,15 @@ void FSFloaterFPVCamera::markAvatarVisible(LLVOAvatar* avatar, LLViewerObject* s
                 continue;
             }
 
+            // animesh attachments are skinned to their own control avatar, which must be visible too
+            if (LLControlAvatar* control_avatar = object->getControlAvatar())
+            {
+                if (!control_avatar->isDead() && control_avatar->mDrawable.notNull())
+                {
+                    gPipeline.markVisible(control_avatar->mDrawable, camera);
+                }
+            }
+
             // the const LLPointer only hands out const pointers, markVisible needs mutable ones
             LLDrawable* drawable = object->mDrawable.get();
             if (LLSpatialBridge* bridge = drawable->getSpatialBridge())
@@ -341,13 +351,13 @@ void FSFloaterFPVCamera::renderView()
     gPipeline.mRT = &mRT;
 
     gPipeline.pushRenderTypeMask();
-    // hide the world, only avatars and their attachments are marked visible below
+    // hide the world, only avatars and their attachments are marked visible below;
+    // CONTROL_AV stays on for animesh worn by them (world animesh is never marked visible)
     gPipeline.clearRenderTypeMask(
         LLPipeline::RENDER_TYPE_SKY,
         LLPipeline::RENDER_TYPE_WL_SKY,
         LLPipeline::RENDER_TYPE_TERRAIN,
         LLPipeline::RENDER_TYPE_GRASS,
-        LLPipeline::RENDER_TYPE_CONTROL_AV,
         LLPipeline::RENDER_TYPE_TREE,
         LLPipeline::RENDER_TYPE_VOIDWATER,
         LLPipeline::RENDER_TYPE_WATER,
