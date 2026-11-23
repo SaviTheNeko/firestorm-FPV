@@ -52,7 +52,8 @@ public:
 
 private:
     void renderView();
-    void renderScene(LLViewerObject* camera_object, LLVOAvatar* nearby_avatar);
+    void renderPass(LLViewerObject* camera_object, LLVOAvatar* nearby_avatar, bool include_self, LLRenderTarget& out);
+    void renderScene(LLViewerObject* camera_object, LLVOAvatar* nearby_avatar, bool include_self);
     bool allocateTargets(U32 width, U32 height);
     void releaseTargets();
     void setStatus(const std::string& status_name);
@@ -67,6 +68,7 @@ private:
 
     LLPipeline::RenderTargetPack mRT;   // deferred buffers for the camera pass
     LLRenderTarget               mOutput; // tonemapped result drawn in the window
+    LLRenderTarget               mOutputBase; // same without the own avatar, used when it is faded
     U32                          mAllocWidth{ 0 };
     U32                          mAllocHeight{ 0 };
     S32                          mAllocShadowDetail{ -1 };

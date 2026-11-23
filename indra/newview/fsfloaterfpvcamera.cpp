@@ -110,8 +110,30 @@ void FSFloaterFPVCamera::draw()
     if (mHasImage && mOutput.isComplete())
     {
         // the alpha channel carries glow, draw the image opaque
+        static LLCachedControl<F32> self_alpha(gSavedSettings, "FSFPVCameraSelfAlpha", 1.f);
+        const F32 alpha = llclamp((F32)self_alpha, 0.f, 1.f);
         LLGLDisable blend(GL_BLEND);
-        gl_draw_scaled_target(rect.mLeft, rect.mBottom, rect.getWidth(), rect.getHeight(), &mOutput);
+        if (alpha >= 1.f)
+        {
+            gl_draw_scaled_target(rect.mLeft, rect.mBottom, rect.getWidth(), rect.getHeight(), &mOutput);
+        }
+        else
+        {
+            // the scene without the own avatar, with the own avatar faded over it
+            if (mOutputBase.isComplete())
+            {
+                gl_draw_scaled_target(rect.mLeft, rect.mBottom, rect.getWidth(), rect.getHeight(), &mOutputBase);
+            }
+            else
+            {
+                gl_rect_2d(rect, LLColor4::black, true);
+            }
+            if (alpha > 0.f)
+            {
+                LLGLEnable blend_on(GL_BLEND);
+                gl_draw_scaled_target(rect.mLeft, rect.mBottom, rect.getWidth(), rect.getHeight(), &mOutput, LLColor4(1.f, 1.f, 1.f, alpha));
+            }
+        }
     }
     else
     {
@@ -250,7 +272,7 @@ void FSFloaterFPVCamera::markAvatarVisible(LLVOAvatar* avatar, LLViewerObject* s
 bool FSFloaterFPVCamera::allocateTargets(U32 width, U32 height)
 {
     const S32 shadow_detail = LLPipeline::RenderShadowDetail;
-    if (mRT.screen.isComplete() && mOutput.isComplete() &&
+    if (mRT.screen.isComplete() && mOutput.isComplete() && mOutputBase.isComplete() &&
         mAllocWidth == width && mAllocHeight == height && mAllocShadowDetail == shadow_detail)
     {
         return true;
@@ -266,7 +288,7 @@ bool FSFloaterFPVCamera::allocateTargets(U32 width, U32 height)
     gCubeSnapshot = false;
     gPipeline.mRT = saved_rt;
 
-    success = success && mOutput.allocate(width, height, GL_RGBA);
+    success = success && mOutput.allocate(width, height, GL_RGBA) && mOutputBase.allocate(width, height, GL_RGBA);
     if (!success)
     {
         LL_WARNS("FPVCamera") << "Could not allocate " << width << "x" << height << " render targets" << LL_ENDL;
@@ -291,6 +313,7 @@ void FSFloaterFPVCamera::releaseTargets()
     }
     mRT.width = mRT.height = 0;
     mOutput.release();
+    mOutputBase.release();
 
     mAllocWidth = mAllocHeight = 0;
     mAllocShadowDetail = -1;
@@ -350,6 +373,37 @@ void FSFloaterFPVCamera::renderView()
     gViewerWindow->setWorldViewRectRaw(LLRect(0, height, width, 0));
     gPipeline.mRT = &mRT;
 
+    static LLCachedControl<F32> self_alpha(gSavedSettings, "FSFPVCameraSelfAlpha", 1.f);
+    const F32 alpha = llclamp((F32)self_alpha, 0.f, 1.f);
+
+    // below full opacity the scene is rendered twice, without and with the own avatar,
+    // and the two images are blended in draw()
+    if (alpha < 1.f)
+    {
+        renderPass(camera_object, nearby_avatar, false, mOutputBase);
+    }
+    if (alpha > 0.f)
+    {
+        renderPass(camera_object, nearby_avatar, true, mOutput);
+    }
+
+    // restore the main view
+    gPipeline.resetDrawOrders();
+    gViewerWindow->setWorldViewRectRaw(saved_world_rect);
+    *camera = saved_camera;
+    set_current_modelview(saved_mod);
+    set_current_projection(saved_proj);
+    gViewerWindow->setup3DViewport();
+    gPipeline.mReflectionMapManager.mRadiancePass = saved_radiance_pass;
+    LLPipeline::sUseOcclusion = saved_occlusion;
+
+    mHasImage = true;
+}
+
+void FSFloaterFPVCamera::renderPass(LLViewerObject* camera_object, LLVOAvatar* nearby_avatar, bool include_self, LLRenderTarget& out)
+{
+    gPipeline.mRT = &mRT;
+
     gPipeline.pushRenderTypeMask();
     // hide the world, only avatars and their attachments are marked visible below;
     // CONTROL_AV stays on for animesh worn by them (world animesh is never marked visible)
@@ -372,7 +426,7 @@ void FSFloaterFPVCamera::renderView()
     LLPipeline::sFPVCameraRender = true;
 
     gCubeSnapshot = true;
-    renderScene(camera_object, nearby_avatar);
+    renderScene(camera_object, nearby_avatar, include_self);
     gCubeSnapshot = false;
 
     LLPipeline::sFPVCameraRender = false;
@@ -386,23 +440,11 @@ void FSFloaterFPVCamera::renderView()
         LLGLDisable cull(GL_CULL_FACE);
         LLGLDepthTest depth(GL_FALSE, GL_FALSE);
         gGL.setColorMask(true, true);
-        gPipeline.tonemap(&mRT.screen, &mOutput, true);
+        gPipeline.tonemap(&mRT.screen, &out, true);
     }
-
-    // restore the main view
-    gPipeline.resetDrawOrders();
-    gViewerWindow->setWorldViewRectRaw(saved_world_rect);
-    *camera = saved_camera;
-    set_current_modelview(saved_mod);
-    set_current_projection(saved_proj);
-    gViewerWindow->setup3DViewport();
-    gPipeline.mReflectionMapManager.mRadiancePass = saved_radiance_pass;
-    LLPipeline::sUseOcclusion = saved_occlusion;
-
-    mHasImage = true;
 }
 
-void FSFloaterFPVCamera::renderScene(LLViewerObject* camera_object, LLVOAvatar* nearby_avatar)
+void FSFloaterFPVCamera::renderScene(LLViewerObject* camera_object, LLVOAvatar* nearby_avatar, bool include_self)
 {
     // derived from display_cube_face(), with a hand picked visible set instead of a full cull
     LLViewerCamera* camera = LLViewerCamera::getInstance();
@@ -455,7 +497,10 @@ void FSFloaterFPVCamera::renderScene(LLViewerObject* camera_object, LLVOAvatar* 
     result.clear();
     gPipeline.grabReferences(result);
 
-    markAvatarVisible(gAgentAvatarp, camera_object, *camera);
+    if (include_self)
+    {
+        markAvatarVisible(gAgentAvatarp, camera_object, *camera);
+    }
     markAvatarVisible(nearby_avatar, nullptr, *camera);
 
     gPipeline.stateSort(*camera, result);

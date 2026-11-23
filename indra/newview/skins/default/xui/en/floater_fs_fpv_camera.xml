@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <floater
  can_resize="true"
- height="300"
+ height="322"
  layout="topleft"
  min_height="150"
  min_width="200"
@@ -46,6 +46,22 @@
    min_val="10"
    name="fov_slider"
    top="276"
+   width="260" />
+  <slider
+   control_name="FSFPVCameraSelfAlpha"
+   decimal_digits="2"
+   follows="left|bottom|right"
+   height="16"
+   increment="0.05"
+   initial_value="1"
+   label="Avatar opacity"
+   label_width="90"
+   layout="topleft"
+   left="10"
+   max_val="1"
+   min_val="0"
+   name="self_alpha_slider"
+   top="298"
    width="260" />
   <check_box
    control_name="FSFPVCameraShadows"

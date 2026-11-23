@@ -2,5 +2,6 @@
 <floater name="fs_fpv_camera" title="FPV камера">
   <string name="status_no_camera">Наденьте объект с названием "fpv_camera", чтобы видеть его камеру.</string>
   <slider label="Угол обзора" name="fov_slider"/>
+  <slider label="Прозрачность аватара" name="self_alpha_slider"/>
   <check_box label="Тени" name="shadows_check"/>
 </floater>
