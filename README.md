@@ -1,4 +1,7 @@
 <img align="left" width="100" height="100" src="doc/firestorm_256.png" alt="Firestorm logo"/>
+This software is not provided or supported by
+Linden Lab, the makers of Second Life.
+
 
 # firestorm-FPV
 
