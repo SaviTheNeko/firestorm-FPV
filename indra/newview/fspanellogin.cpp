@@ -67,6 +67,7 @@
 #include "llmediactrl.h"
 #include "llrootview.h"
 
+#include "llfloaterjoin.h"
 #include "llfloatertos.h"
 #include "lltrans.h"
 #include "llglheaders.h"
@@ -229,7 +230,7 @@ FSPanelLogin::FSPanelLogin(const LLRect &rect,
 
     LLComboBox* favorites_combo = getChild<LLComboBox>("start_location_combo");
     updateLocationSelectorsVisibility(); // separate so that it can be called from preferences
-    favorites_combo->setFocusLostCallback(boost::bind(&FSPanelLogin::onLocationSLURL, this));
+    mStartLocationFocusLostConnection = favorites_combo->setFocusLostCallback(boost::bind(&FSPanelLogin::onLocationSLURL, this));
 
     LLComboBox* server_choice_combo = getChild<LLComboBox>("server_combo");
     server_choice_combo->setCommitCallback(boost::bind(&FSPanelLogin::onSelectServer, this));
@@ -317,7 +318,7 @@ FSPanelLogin::FSPanelLogin(const LLRect &rect,
     LLComboBox* username_combo(getChild<LLComboBox>("username_combo"));
     username_combo->setTextChangedCallback(boost::bind(&FSPanelLogin::onUsernameTextChanged, this));
     username_combo->setCommitCallback(boost::bind(&FSPanelLogin::onSelectUser, this));
-    username_combo->setFocusLostCallback(boost::bind(&FSPanelLogin::onSelectUser, this));
+    mUsernameFocusLostConnection = username_combo->setFocusLostCallback(boost::bind(&FSPanelLogin::onSelectUser, this));
     mPreviousUsername = username_combo->getValue().asString();
 
     childSetAction("password_show_btn", onShowHidePasswordClick, this);
@@ -405,6 +406,16 @@ FSPanelLogin::~FSPanelLogin()
     if (mGridListChangedCallbackConnection.connected())
     {
         mGridListChangedCallbackConnection.disconnect();
+    }
+
+    if (mStartLocationFocusLostConnection.connected())
+    {
+        mStartLocationFocusLostConnection.disconnect();
+    }
+
+    if (mUsernameFocusLostConnection.connected())
+    {
+        mUsernameFocusLostConnection.disconnect();
     }
 
     FSPanelLogin::sInstance = NULL;
@@ -515,6 +526,23 @@ void FSPanelLogin::reshapePanel()
         LLRect rect = sInstance->getRect();
         sInstance->reshape(rect.getWidth(), rect.getHeight());
     }
+}
+
+//static
+void FSPanelLogin::setCredentialFields(const std::string& username, const std::string& password)
+{
+    if (!sInstance)
+        return;
+    sInstance->getChild<LLComboBox>("username_combo")->setLabel(username);
+    sInstance->mUsernameLength = static_cast<unsigned int>(username.length());
+    sInstance->getChild<LLUICtrl>("password_edit")->setValue(password);
+    sInstance->mPasswordLength = static_cast<unsigned int>(password.length());
+    sInstance->mPasswordModified = true;
+    sInstance->updateLoginButtons();
+
+    LLUICtrl* remember_password = sInstance->getChild<LLUICtrl>("remember_check");
+    remember_password->setValue(true);
+    remember_password->setEnabled(true);
 }
 
 // static
@@ -1064,21 +1092,24 @@ void FSPanelLogin::onClickConnect(void *)
 // static
 void FSPanelLogin::onClickNewAccount(void*)
 {
-    if (sInstance)
-    {
 #ifdef OPENSIM
-        LLSD grid_info;
-        LLGridManager::getInstance()->getGridData(grid_info);
+    LLSD grid_info;
+    LLGridManager::getInstance()->getGridData(grid_info);
 
-        if (LLGridManager::getInstance()->isInOpenSim() && grid_info.has(GRID_REGISTER_NEW_ACCOUNT))
+    if (LLGridManager::getInstance()->isInOpenSim())
+    {
+        if (grid_info.has(GRID_REGISTER_NEW_ACCOUNT))
+        {
             LLWeb::loadURLInternal(grid_info[GRID_REGISTER_NEW_ACCOUNT]);
-        else
-#endif // OPENSIM
-            // <FS:PP> Load Firestorm's registration page from within the viewer itself
-            // LLWeb::loadURLExternal(LLTrans::getString("create_account_url"));
-            LLWeb::loadURLInternal(LLTrans::getString("create_account_url"));
-            // </FS:PP>
+        }
     }
+    else
+#endif // OPENSIM
+        // <FS:PP> Load Firestorm's registration page from within the viewer itself
+        // LLWeb::loadURLExternal(LLTrans::getString("create_account_url"));
+        LLWeb::loadURLInternal(LLTrans::getString("create_account_url"));
+        // LLFloaterReg::showInstance("join"); // New LL account creation floater, not used by FS for now
+        // </FS:PP>
 }
 
 
