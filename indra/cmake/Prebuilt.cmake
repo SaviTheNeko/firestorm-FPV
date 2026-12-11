@@ -51,7 +51,6 @@ macro (use_prebuilt_binary _binary)
             endif(DEBUG_PREBUILT)
             execute_process(COMMAND "${AUTOBUILD_EXECUTABLE}"
                     install
-                    --skip-source-environment
                     --install-dir=${AUTOBUILD_INSTALL_DIR}
                     ${_binary}
                     WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
