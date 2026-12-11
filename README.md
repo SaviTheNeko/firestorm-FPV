@@ -15,7 +15,8 @@ Firestorm is a free client for 3D virtual worlds such as Second Life and various
 
 The main focus of this fork is a modified immersive / FPV camera. Experimental changes may be present in `master` and pre-release builds.
 
-<img width="550" height="344" alt="image" src="https://github.com/user-attachments/assets/74af8736-d261-46be-af3b-adb8b9e3d2dd" />
+<img width="528" height="518" alt="345fgdfg" src="https://github.com/user-attachments/assets/54fb87db-02f0-4c73-9939-e92a56d8c49a" />
+
 
 ## Download
 
