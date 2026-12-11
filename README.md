@@ -1,7 +1,4 @@
 <img align="left" width="100" height="100" src="doc/firestorm_256.png" alt="Firestorm logo"/>
-This software is not provided or supported by
-Linden Lab, the makers of Second Life.
-
 
 # firestorm-FPV
 
@@ -31,3 +28,6 @@ A ready-to-use Windows build of the fork:
 ## License
 
 Firestorm is a third-party viewer derived from the official [Second Life](https://github.com/secondlife/viewer) viewer. The codebase has been open source since 2007 and is available under the LGPL license. This fork retains the original licenses and attribution.
+
+This software is not provided or supported byLinden Lab, the makers of Second Life.
+No official technical support is provided.
