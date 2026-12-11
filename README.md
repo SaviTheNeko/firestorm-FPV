@@ -22,7 +22,7 @@ The main focus of this fork is a modified immersive / FPV camera. Experimental c
 
 A ready-to-use Windows build of the fork:
 
-- [Windows build (MEGA)]( https://mega.nz/file/dc8WWLbQ#OLNRjMer5rlHA_B2T1mzL8JEFdnibdYMJQNRNRzPEAk )
+- [Windows build (MEGA)]( https://mega.nz/file/EAVxWIwR#_En1C7_qMQ_wVr08lkh6aDNYsqBBTcX0YNoPPHjEnBw )
 
 > This is an unofficial fork build. Use at your own risk.
 
