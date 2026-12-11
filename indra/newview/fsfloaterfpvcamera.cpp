@@ -442,6 +442,14 @@ void FSFloaterFPVCamera::renderPass(LLViewerObject* camera_object, LLVOAvatar* n
         gGL.setColorMask(true, true);
         gPipeline.tonemap(&mRT.screen, &out, true);
     }
+
+    // the alpha channel carries glow; make it opaque so the window can fade the image with a plain alpha
+    out.bindTarget();
+    gGL.setColorMask(false, true);
+    glClearColor(0.f, 0.f, 0.f, 1.f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    gGL.setColorMask(true, true);
+    out.flush();
 }
 
 void FSFloaterFPVCamera::renderScene(LLViewerObject* camera_object, LLVOAvatar* nearby_avatar, bool include_self)

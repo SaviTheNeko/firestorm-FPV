@@ -1,0 +1,856 @@
+﻿
+C:\fs\firestorm-FPV>cd /d C:\fs\firestorm-FPV 
+
+C:\fs\firestorm-FPV>call .venv\Scripts\activate.bat 
+cmd : Warning: no --id argument or AUTOBUILD_BUILD_ID environment variable specified;
+At line:1 char:302
++ ... tch {} } }; cmd /c "C:\fs\firestorm-FPV\MAKE_BUILD.bat" *> C:\fs\fire ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: no --i...able specified;:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    using a value from the UTC date and time (263271243), which may not be unique
+Unable to determine a suggested AUTOBUILD_WIN_VSTOOLSET for vsver 180
+ 'C:\cygwin64\bin\bash.exe' '../scripts/configure_firestorm.sh' '--build' '--version' '--opensim' '--version' '--platform windows' 'No' 'newline' 'at' 'end' 'of' 'file'
+       PLATFORM: windows
+            KDU: false
+     FMODSTUDIO: false
+        OPENSIM: true
+     SINGLEGRID: false
+          HAVOK: false
+            AVX: false
+           AVX2: false
+          TRACY: false
+            LTO: false
+ CRASHREPORTING: false
+      TESTBUILD: false
+        PACKAGE: false
+       VELOPACK: false
+          CLEAN: false
+          BUILD: true
+         CONFIG: false
+          NINJA: false
+         VSCODE: false
+ COMPILER CACHE: false
+       PASSTHRU: 
+          BTYPE: Release
+       Logging to /cygdrive/c/fs/firestorm-FPV/build-vc180-64/logs/build_windows.log
+Setting environment variables for Visual Studio...
+Unable to determine a suggested AUTOBUILD_WIN_VSTOOLSET for vsver 180
+Versioning...
+/cygdrive/c/fs/firestorm-FPV /cygdrive/c/fs/firestorm-FPV/build-vc180-64
+Channel: Firestorm-private-DESKTOP-AKQPQSH
+Version: 7.2.5.81849 [5f6fb4a12d]
+/cygdrive/c/fs/firestorm-FPV/build-vc180-64
+Building windows...
+Версия MSBuild 18.11.1-1.26513.3+940033be3 для .NET Framework
+Сборка начата 23.11.2026 15:43:57.
+
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" в узле 1 (целевые объекты Build).
+ValidateSolutionConfiguration:
+  Создание конфигурации решения "Release|x64".
+ValidateProjects:
+  Проект"ALL_BUILD" не выбран для сборки в конфигурации решения "Release|x64".
+  Проект"viewer" не выбран для сборки в конфигурации решения "Release|x64".
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\cmake\cmake.vcxproj.metaproj" (2) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\cmake\cmake.vcxproj.metaproj" (2) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\ZERO_CHECK.vcxproj" (3) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "x64\Release\ZERO_CHECK\ZERO_CHECK.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "x64\Release\ZERO_CHECK\ZERO_CHECK.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+FinalizeBuildStatus:
+  Файл "x64\Release\ZERO_CHECK\ZERO_CHECK.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "x64\Release\ZERO_CHECK\ZERO_CHECK.tlog\ZERO_CHECK.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\ZERO_CHECK.vcxproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\cmake\cmake.vcxproj.metaproj" (2) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\cmake\cmake.vcxproj" (4) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "cmake.dir\Release\cmake.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "cmake.dir\Release\cmake.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  cmake.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\cmake\Release\cmake.lib
+FinalizeBuildStatus:
+  Файл "cmake.dir\Release\cmake.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "cmake.dir\Release\cmake.tlog\cmake.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\cmake\cmake.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\cmake\cmake.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\copy_win_scripts\copy_win_scripts.vcxproj.metaproj" (5) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\copy_win_scripts\copy_win_scripts.vcxproj.metaproj" (5) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\copy_win_scripts\copy_win_scripts.vcxproj" (6) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "x64\Release\copy_win_scripts\copy_win_scripts.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "x64\Release\copy_win_scripts\copy_win_scripts.tlog\unsuccessfulbuild".
+FinalizeBuildStatus:
+  Файл "x64\Release\copy_win_scripts\copy_win_scripts.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "x64\Release\copy_win_scripts\copy_win_scripts.tlog\copy_win_scripts.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\copy_win_scripts\copy_win_scripts.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\copy_win_scripts\copy_win_scripts.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llappearance\llappearance.vcxproj.metaproj" (7) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llappearance\llappearance.vcxproj.metaproj" (7) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llcommon\stage_third_party_libs.vcxproj.metaproj" (8) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llcommon\stage_third_party_libs.vcxproj.metaproj" (8) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llcommon\stage_third_party_libs.vcxproj" (9) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "x64\Release\stage_third_party_libs\stage_th.3FBE0E58.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "x64\Release\stage_third_party_libs\stage_th.3FBE0E58.tlog\unsuccessfulbuild".
+FinalizeBuildStatus:
+  Файл "x64\Release\stage_third_party_libs\stage_th.3FBE0E58.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "x64\Release\stage_third_party_libs\stage_th.3FBE0E58.tlog\stage_third_party_libs.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llcommon\stage_third_party_libs.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llcommon\stage_third_party_libs.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llappearance\llappearance.vcxproj.metaproj" (7) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llappearance\llappearance.vcxproj" (10) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llappearance.dir\Release\llappearance.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llappearance.dir\Release\llappearance.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llappearance.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llappearance\Release\llappearance.lib
+FinalizeBuildStatus:
+  Файл "llappearance.dir\Release\llappearance.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llappearance.dir\Release\llappearance.tlog\llappearance.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llappearance\llappearance.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llappearance\llappearance.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llaudio\llaudio.vcxproj.metaproj" (11) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llaudio\llaudio.vcxproj.metaproj" (11) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llaudio\llaudio.vcxproj" (12) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llaudio.dir\Release\llaudio.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llaudio.dir\Release\llaudio.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llaudio.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llaudio\Release\llaudio.lib
+FinalizeBuildStatus:
+  Файл "llaudio.dir\Release\llaudio.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llaudio.dir\Release\llaudio.tlog\llaudio.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llaudio\llaudio.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llaudio\llaudio.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llcharacter\llcharacter.vcxproj.metaproj" (13) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llcharacter\llcharacter.vcxproj.metaproj" (13) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llcharacter\llcharacter.vcxproj" (14) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llcharacter.dir\Release\llcharacter.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llcharacter.dir\Release\llcharacter.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llcharacter.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llcharacter\Release\llcharacter.lib
+FinalizeBuildStatus:
+  Файл "llcharacter.dir\Release\llcharacter.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llcharacter.dir\Release\llcharacter.tlog\llcharacter.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llcharacter\llcharacter.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llcharacter\llcharacter.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llcommon\llcommon.vcxproj.metaproj" (15) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llcommon\llcommon.vcxproj.metaproj" (15) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llcommon\llcommon.vcxproj" (16) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llcommon.dir\Release\llcommon.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llcommon.dir\Release\llcommon.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llcommon.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llcommon\Release\llcommon.lib
+FinalizeBuildStatus:
+  Файл "llcommon.dir\Release\llcommon.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llcommon.dir\Release\llcommon.tlog\llcommon.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llcommon\llcommon.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llcommon\llcommon.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llcorehttp\llcorehttp.vcxproj.metaproj" (17) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llcorehttp\llcorehttp.vcxproj.metaproj" (17) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llcorehttp\llcorehttp.vcxproj" (18) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llcorehttp.dir\Release\llcorehttp.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llcorehttp.dir\Release\llcorehttp.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llcorehttp.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llcorehttp\Release\llcorehttp.lib
+FinalizeBuildStatus:
+  Файл "llcorehttp.dir\Release\llcorehttp.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llcorehttp.dir\Release\llcorehttp.tlog\llcorehttp.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llcorehttp\llcorehttp.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llcorehttp\llcorehttp.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llcrashlogger\llcrashlogger.vcxproj.metaproj" (19) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llcrashlogger\llcrashlogger.vcxproj.metaproj" (19) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llcrashlogger\llcrashlogger.vcxproj" (20) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llcrashlogger.dir\Release\llcrashlogger.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llcrashlogger.dir\Release\llcrashlogger.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llcrashlogger.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llcrashlogger\Release\llcrashlogger.lib
+FinalizeBuildStatus:
+  Файл "llcrashlogger.dir\Release\llcrashlogger.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llcrashlogger.dir\Release\llcrashlogger.tlog\llcrashlogger.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llcrashlogger\llcrashlogger.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llcrashlogger\llcrashlogger.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llfilesystem\llfilesystem.vcxproj.metaproj" (21) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llfilesystem\llfilesystem.vcxproj.metaproj" (21) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llfilesystem\llfilesystem.vcxproj" (22) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llfilesystem.dir\Release\llfilesystem.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llfilesystem.dir\Release\llfilesystem.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llfilesystem.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llfilesystem\Release\llfilesystem.lib
+FinalizeBuildStatus:
+  Файл "llfilesystem.dir\Release\llfilesystem.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llfilesystem.dir\Release\llfilesystem.tlog\llfilesystem.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llfilesystem\llfilesystem.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llfilesystem\llfilesystem.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llimage\llimage.vcxproj.metaproj" (23) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llimage\llimage.vcxproj.metaproj" (23) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llimage\llimage.vcxproj" (24) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llimage.dir\Release\llimage.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llimage.dir\Release\llimage.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llimage.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llimage\Release\llimage.lib
+FinalizeBuildStatus:
+  Файл "llimage.dir\Release\llimage.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llimage.dir\Release\llimage.tlog\llimage.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llimage\llimage.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llimage\llimage.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llimagej2coj\llimagej2coj.vcxproj.metaproj" (25) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llimagej2coj\llimagej2coj.vcxproj.metaproj" (25) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llimagej2coj\llimagej2coj.vcxproj" (26) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llimagej2coj.dir\Release\llimagej2coj.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llimagej2coj.dir\Release\llimagej2coj.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llimagej2coj.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llimagej2coj\Release\llimagej2coj.lib
+FinalizeBuildStatus:
+  Файл "llimagej2coj.dir\Release\llimagej2coj.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llimagej2coj.dir\Release\llimagej2coj.tlog\llimagej2coj.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llimagej2coj\llimagej2coj.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llimagej2coj\llimagej2coj.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llinventory\llinventory.vcxproj.metaproj" (27) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llinventory\llinventory.vcxproj.metaproj" (27) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llinventory\llinventory.vcxproj" (28) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llinventory.dir\Release\llinventory.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llinventory.dir\Release\llinventory.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llinventory.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llinventory\Release\llinventory.lib
+FinalizeBuildStatus:
+  Файл "llinventory.dir\Release\llinventory.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llinventory.dir\Release\llinventory.tlog\llinventory.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llinventory\llinventory.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llinventory\llinventory.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llmath\llmath.vcxproj.metaproj" (29) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llmath\llmath.vcxproj.metaproj" (29) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llmath\llmath.vcxproj" (30) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llmath.dir\Release\llmath.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llmath.dir\Release\llmath.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llmath.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llmath\Release\llmath.lib
+FinalizeBuildStatus:
+  Файл "llmath.dir\Release\llmath.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llmath.dir\Release\llmath.tlog\llmath.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llmath\llmath.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llmath\llmath.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llmeshoptimizer\llmeshoptimizer.vcxproj.metaproj" (31) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llmeshoptimizer\llmeshoptimizer.vcxproj.metaproj" (31) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llmeshoptimizer\llmeshoptimizer.vcxproj" (32) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llmeshoptimizer.dir\Release\llmeshoptimizer.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llmeshoptimizer.dir\Release\llmeshoptimizer.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llmeshoptimizer.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llmeshoptimizer\Release\llmeshoptimizer.lib
+FinalizeBuildStatus:
+  Файл "llmeshoptimizer.dir\Release\llmeshoptimizer.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llmeshoptimizer.dir\Release\llmeshoptimizer.tlog\llmeshoptimizer.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llmeshoptimizer\llmeshoptimizer.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llmeshoptimizer\llmeshoptimizer.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llmessage\llmessage.vcxproj.metaproj" (33) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llmessage\llmessage.vcxproj.metaproj" (33) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llmessage\llmessage.vcxproj" (34) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llmessage.dir\Release\llmessage.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llmessage.dir\Release\llmessage.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llmessage.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llmessage\Release\llmessage.lib
+FinalizeBuildStatus:
+  Файл "llmessage.dir\Release\llmessage.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llmessage.dir\Release\llmessage.tlog\llmessage.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llmessage\llmessage.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llmessage\llmessage.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llphysicsextensionsos\llphysicsextensionsos.vcxproj.metaproj" (35) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llphysicsextensionsos\llphysicsextensionsos.vcxproj.metaproj" (35) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llphysicsextensionsos\llphysicsextensionsos.vcxproj" (36) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llphysicsextensionsos.dir\Release\llphysic.68EF9568.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llphysicsextensionsos.dir\Release\llphysic.68EF9568.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llphysicsextensionsos.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llphysicsextensionsos\Release\llphysicsextensionsos.lib
+FinalizeBuildStatus:
+  Файл "llphysicsextensionsos.dir\Release\llphysic.68EF9568.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llphysicsextensionsos.dir\Release\llphysic.68EF9568.tlog\llphysicsextensionsos.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llphysicsextensionsos\llphysicsextensionsos.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llphysicsextensionsos\llphysicsextensionsos.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llplugin\llplugin.vcxproj.metaproj" (37) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llplugin\llplugin.vcxproj.metaproj" (37) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llplugin\llplugin.vcxproj" (38) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llplugin.dir\Release\llplugin.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llplugin.dir\Release\llplugin.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llplugin.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llplugin\Release\llplugin.lib
+FinalizeBuildStatus:
+  Файл "llplugin.dir\Release\llplugin.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llplugin.dir\Release\llplugin.tlog\llplugin.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llplugin\llplugin.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llplugin\llplugin.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llplugin\slplugin\SLPlugin.vcxproj.metaproj" (39) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llplugin\slplugin\SLPlugin.vcxproj.metaproj" (39) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llxml\llxml.vcxproj.metaproj" (40) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llxml\llxml.vcxproj.metaproj" (40) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llxml\llxml.vcxproj" (41) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llxml.dir\Release\llxml.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llxml.dir\Release\llxml.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llxml.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llxml\Release\llxml.lib
+FinalizeBuildStatus:
+  Файл "llxml.dir\Release\llxml.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llxml.dir\Release\llxml.tlog\llxml.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llxml\llxml.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llxml\llxml.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llplugin\slplugin\SLPlugin.vcxproj.metaproj" (39) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llplugin\slplugin\SLPlugin.vcxproj" (42) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "SLPlugin.dir\Release\SLPlugin.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "SLPlugin.dir\Release\SLPlugin.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Link:
+  Для всех выходных данных обновления не требуется.
+  SLPlugin.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llplugin\slplugin\Release\SLPlugin.exe
+FinalizeBuildStatus:
+  Файл "SLPlugin.dir\Release\SLPlugin.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "SLPlugin.dir\Release\SLPlugin.tlog\SLPlugin.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llplugin\slplugin\SLPlugin.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llplugin\slplugin\SLPlugin.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llprimitive\llprimitive.vcxproj.metaproj" (43) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llprimitive\llprimitive.vcxproj.metaproj" (43) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llprimitive\llprimitive.vcxproj" (44) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llprimitive.dir\Release\llprimitive.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llprimitive.dir\Release\llprimitive.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llprimitive.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llprimitive\Release\llprimitive.lib
+FinalizeBuildStatus:
+  Файл "llprimitive.dir\Release\llprimitive.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llprimitive.dir\Release\llprimitive.tlog\llprimitive.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llprimitive\llprimitive.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llprimitive\llprimitive.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llrender\llrender.vcxproj.metaproj" (45) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llrender\llrender.vcxproj.metaproj" (45) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llrender\llrender.vcxproj" (46) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llrender.dir\Release\llrender.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llrender.dir\Release\llrender.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llrender.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llrender\Release\llrender.lib
+FinalizeBuildStatus:
+  Файл "llrender.dir\Release\llrender.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llrender.dir\Release\llrender.tlog\llrender.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llrender\llrender.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llrender\llrender.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llui\llui.vcxproj.metaproj" (47) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llui\llui.vcxproj.metaproj" (47) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llui\llui.vcxproj" (48) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llui.dir\Release\llui.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llui.dir\Release\llui.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llui.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llui\Release\llui.lib
+FinalizeBuildStatus:
+  Файл "llui.dir\Release\llui.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llui.dir\Release\llui.tlog\llui.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llui\llui.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llui\llui.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llwebrtc\llwebrtc.vcxproj.metaproj" (49) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llwebrtc\llwebrtc.vcxproj.metaproj" (49) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llwebrtc\llwebrtc.vcxproj" (50) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llwebrtc.dir\Release\llwebrtc.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llwebrtc.dir\Release\llwebrtc.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Link:
+  Для всех выходных данных обновления не требуется.
+  llwebrtc.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llwebrtc\Release\llwebrtc.dll
+PostBuildEvent:
+  setlocal
+  "C:\Program Files\CMake\bin\cmake.exe" -E copy_if_different C:/fs/firestorm-FPV/build-vc180-64/llwebrtc/Release/llwebrtc.dll C:/fs/firestorm-FPV/build-vc180-64/sharedlibs/Release
+  if %errorlevel% neq 0 goto :cmEnd
+  :cmEnd
+  endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+  :cmErrorLevel
+  exit /b %1
+  :cmDone
+  if %errorlevel% neq 0 goto :VCEnd
+  :VCEnd
+FinalizeBuildStatus:
+  Файл "llwebrtc.dir\Release\llwebrtc.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llwebrtc.dir\Release\llwebrtc.tlog\llwebrtc.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llwebrtc\llwebrtc.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llwebrtc\llwebrtc.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llwindow\llwindow.vcxproj.metaproj" (51) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\llwindow\llwindow.vcxproj.metaproj" (51) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\llwindow\llwindow.vcxproj" (52) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "llwindow.dir\Release\llwindow.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "llwindow.dir\Release\llwindow.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  llwindow.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\llwindow\Release\llwindow.lib
+FinalizeBuildStatus:
+  Файл "llwindow.dir\Release\llwindow.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "llwindow.dir\Release\llwindow.tlog\llwindow.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llwindow\llwindow.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\llwindow\llwindow.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\base\media_plugin_base.vcxproj.metaproj" (53) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\base\media_plugin_base.vcxproj.metaproj" (53) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\base\media_plugin_base.vcxproj" (54) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "media_plugin_base.dir\Release\media_pl.4CFD15E0.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "media_plugin_base.dir\Release\media_pl.4CFD15E0.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  media_plugin_base.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\media_plugins\base\Release\media_plugin_base.lib
+FinalizeBuildStatus:
+  Файл "media_plugin_base.dir\Release\media_pl.4CFD15E0.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "media_plugin_base.dir\Release\media_pl.4CFD15E0.tlog\media_plugin_base.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\base\media_plugin_base.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\base\media_plugin_base.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\cef\media_plugin_cef.vcxproj.metaproj" (55) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\cef\media_plugin_cef.vcxproj.metaproj" (55) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\cef\media_plugin_cef.vcxproj" (56) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "media_plugin_cef.dir\Release\media_plugin_cef.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "media_plugin_cef.dir\Release\media_plugin_cef.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Link:
+  Для всех выходных данных обновления не требуется.
+  media_plugin_cef.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\media_plugins\cef\Release\media_plugin_cef.dll
+FinalizeBuildStatus:
+  Файл "media_plugin_cef.dir\Release\media_plugin_cef.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "media_plugin_cef.dir\Release\media_plugin_cef.tlog\media_plugin_cef.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\cef\media_plugin_cef.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\cef\media_plugin_cef.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\libvlc\media_plugin_libvlc.vcxproj.metaproj" (57) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\libvlc\media_plugin_libvlc.vcxproj.metaproj" (57) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\libvlc\media_plugin_libvlc.vcxproj" (58) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "media_plugin_libvlc.dir\Release\media_pl.47D8E7C1.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "media_plugin_libvlc.dir\Release\media_pl.47D8E7C1.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Link:
+  Для всех выходных данных обновления не требуется.
+  media_plugin_libvlc.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\media_plugins\libvlc\Release\media_plugin_libvlc.dll
+FinalizeBuildStatus:
+  Файл "media_plugin_libvlc.dir\Release\media_pl.47D8E7C1.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "media_plugin_libvlc.dir\Release\media_pl.47D8E7C1.tlog\media_plugin_libvlc.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\libvlc\media_plugin_libvlc.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\media_plugins\libvlc\media_plugin_libvlc.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\newview\copy_w_viewer_manifest.vcxproj.metaproj" (59) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\newview\copy_w_viewer_manifest.vcxproj.metaproj" (59) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\newview\copy_w_viewer_manifest.vcxproj" (60) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Обращение к "x64\Release\copy_w_viewer_manifest\copy_w_v.CCD36CAF.tlog\unsuccessfulbuild".
+CustomBuild:
+  "Сборка 'C:\fs\firestorm-FPV\build-vc180-64\CMakeFiles\7f001924402444c6bdbb610182207dea\copy_w_viewer_manifest.rule' зависит от 'C:\FS\FIRESTORM-FPV\BUILD-VC180-64\NEWVIEW\RELEASE\COPY_TOUCHED.BAT', который формируется в результате сборки 'C:\fs\firestorm-FPV\build-vc180-64\CMakeFiles\83a3732aa75e2c8d998d52f7a49e4f13\copy_touched.bat.rule'. Эти сборки не могут выполняться параллельно".
+  Performing viewer_manifest copy
+  C:\Users\Savi\AppData\Local\Programs\Python\Python310\python.exe \
+  C:/fs/firestorm-FPV/indra/newview/viewer_manifest.py --actions=copy --arch=x86_64 --artwork=C:/fs/firestorm-FPV/indra/newview --bugsplat= --discord= --fmodstudio=OFF --openal=ON --tracy=OFF --avx2=OFF --build=C:/fs/firestorm-FPV/build-vc180-64/newview --buildtype=Release --channel=Firestorm-MyBuild --configuration=Release --dest=C:/fs/firestorm-FPV/build-vc180-64/newview/Release --grid=agni --source=C:/fs/firestorm-FPV/indra/newview --touch=C:/fs/firestorm-FPV/build-vc180-64/newview/Release/copy_touched.bat --versionfile=C:/fs/firestorm-FPV/build-vc180-64/newview/viewer_version.txt --viewer_flavor=oss
+  Source tree: C:\fs\firestorm-FPV\indra\newview
+  Artwork tree: C:\fs\firestorm-FPV\indra\newview
+  Build tree: C:\fs\firestorm-FPV\build-vc180-64\newview
+  Destination tree: C:\fs\firestorm-FPV\build-vc180-64\newview\Release
+  Option: source = C:\fs\firestorm-FPV\indra\newview
+  Option: artwork = C:\fs\firestorm-FPV\indra\newview
+  Option: build = C:\fs\firestorm-FPV\build-vc180-64\newview
+  Option: dest = C:\fs\firestorm-FPV\build-vc180-64\newview\Release
+  Option: actions = ['copy']
+  Option: arch = x86_64
+  Option: bugsplat = 
+  Option: discord = 
+  Option: fmodstudio = OFF
+  Option: openal = ON
+  Option: tracy = OFF
+  Option: avx2 = OFF
+  Option: buildtype = Release
+  Option: channel = Firestorm-MyBuild
+  Option: configuration = Release
+  Option: grid = None
+  Option: touch = C:/fs/firestorm-FPV/build-vc180-64/newview/Release/copy_touched.bat
+  Option: versionfile = C:/fs/firestorm-FPV/build-vc180-64/newview/viewer_version.txt
+  Option: viewer_flavor = oss
+  Option: bundleid = com.secondlife.indra.viewer
+  Option: platform = windows
+  Option: velopack = OFF
+  Option: version = ['7', '2', '5', '81849']
+  ================ Creating base package
+  Processing ../../scripts/messages/message_template.msg => app_settings/message_template.msg ... 1 files
+  Processing dictionaries => app_settings\dictionaries ... 22 files
+  Processing js => skins/default/html/common/equirectangular\js ... 4 files
+  Processing fonts => fonts ... 11 files
+  Processing xui => skins/default\xui ... 11 files
+  Processing ..\llplugin\slplugin\Release\slplugin.exe => slplugin.exe ... 1 files
+  Processing llwebrtc.dll => llwebrtc.dll ... 1 files
+  Processing glod.dll => glod.dll ... 1 files
+  Processing OpenAL32.dll => OpenAL32.dll ... 1 files
+  Processing alut.dll => alut.dll ... 1 files
+  Processing openjp2.dll => openjp2.dll ... 1 files
+  Processing concrt140.dll => concrt140.dll ... 1 files
+  Processing msvcp140.dll => msvcp140.dll ... 1 files
+  Processing msvcp140_1.dll => msvcp140_1.dll ... 1 files
+  Processing msvcp140_2.dll => msvcp140_2.dll ... 1 files
+  Processing msvcp140_atomic_wait.dll => msvcp140_atomic_wait.dll ... 1 files
+  Processing msvcp140_codecvt_ids.dll => msvcp140_codecvt_ids.dll ... 1 files
+  Processing vcruntime140.dll => vcruntime140.dll ... 1 files
+  Processing vcruntime140_1.dll => vcruntime140_1.dll ... 1 files
+  Processing vcruntime140_threads.dll => vcruntime140_threads.dll ... 1 files
+  Processing SLVoice.exe => SLVoice.exe ... 1 files
+  Processing vivoxsdk_x64.dll => vivoxsdk_x64.dll ... 1 files
+  Processing ortp_x64.dll => ortp_x64.dll ... 1 files
+  Processing growl.dll => growl.dll ... 1 files
+  Processing growl++.dll => growl++.dll ... 1 files
+  Processing licenses-win32.txt => licenses.txt ... 1 files
+  Processing featuretable.txt => featuretable.txt ... 1 files
+  Processing cube.dae => cube.dae ... 1 files
+  Processing ca-bundle.crt => ca-bundle.crt ... 1 files
+  Processing VivoxAUP.txt => VivoxAUP.txt ... 1 files
+  Processing media_plugin_cef.dll => llplugin\media_plugin_cef.dll ... 1 files
+  Processing media_plugin_libvlc.dll => llplugin\media_plugin_libvlc.dll ... 1 files
+  Processing chrome_elf.dll => llplugin\chrome_elf.dll ... 1 files
+  Processing d3dcompiler_47.dll => llplugin\d3dcompiler_47.dll ... 1 files
+  Processing dxcompiler.dll => llplugin\dxcompiler.dll ... 1 files
+  Processing dxil.dll => llplugin\dxil.dll ... 1 files
+  Processing libcef.dll => llplugin\libcef.dll ... 1 files
+  Processing libEGL.dll => llplugin\libEGL.dll ... 1 files
+  Processing libGLESv2.dll => llplugin\libGLESv2.dll ... 1 files
+  Processing v8_context_snapshot.bin => llplugin\v8_context_snapshot.bin ... 1 files
+  Processing vk_swiftshader.dll => llplugin\vk_swiftshader.dll ... 1 files
+  Processing vk_swiftshader_icd.json => llplugin\vk_swiftshader_icd.json ... 1 files
+  Processing vulkan-1.dll => llplugin\vulkan-1.dll ... 1 files
+  Traceback (most recent call last):
+    File "C:\fs\firestorm-FPV\indra\newview\viewer_manifest.py", line 2548, in <module>
+      main(extra=extra_arguments)
+    File "C:\fs\firestorm-FPV\indra\newview\..\lib\python\indra\util\llmanifest.py", line 261, in main
+      wm.do(*args['actions'])
+    File "C:\fs\firestorm-FPV\indra\newview\..\lib\python\indra\util\llmanifest.py", line 961, in do
+      self.construct()
+    File "C:\fs\firestorm-FPV\indra\newview\viewer_manifest.py", line 790, in construct
+      self.path("dullahan_host.exe")
+    File "C:\fs\firestorm-FPV\indra\newview\..\lib\python\indra\util\llmanifest.py", line 895, in path
+      count = try_path(os.path.join(pfx, src))
+    File "C:\fs\firestorm-FPV\indra\newview\..\lib\python\indra\util\llmanifest.py", line 889, in try_path
+      count += self.process_either(src, dst)
+    File "C:\fs\firestorm-FPV\indra\newview\..\lib\python\indra\util\llmanifest.py", line 680, in process_either
+      return self.process_file(src, dst)
+    File "C:\fs\firestorm-FPV\indra\newview\..\lib\python\indra\util\llmanifest.py", line 688, in process_file
+      method(src, dst)
+    File "C:\fs\firestorm-FPV\indra\newview\..\lib\python\indra\util\llmanifest.py", line 610, in copy_action
+      self.ccopymumble(src, dst)
+    File "C:\fs\firestorm-FPV\indra\newview\..\lib\python\indra\util\llmanifest.py", line 739, in ccopymumble
+      self.ccopyfile(src, dst)
+    File "C:\fs\firestorm-FPV\indra\newview\..\lib\python\indra\util\llmanifest.py", line 757, in ccopyfile
+      os.unlink(dst)
+  PermissionError: [WinError 5] ╨Ю╤В╨║╨░╨╖╨░╨╜╨╛ ╨▓ ╨┤╨╛╤Б╤В╤Г╨┐╨╡: 'C:\\fs\\firestorm-FPV\\build-vc180-64\\newview\\Release\\llplugin\\dullahan_host.exe'
+  Processing dullahan_host.exe => llplugin\dullahan_host.exe ... 
+C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppCommon.targets(254,5): error MSB8066: пользовательская сборка для "C:\fs\firestorm-FPV\build-vc180-64\CMakeFiles\83a3732aa75e2c8d998d52f7a49e4f13\copy_touched.bat.rule;C:\fs\firestorm-FPV\build-vc180-64\CMakeFiles\7f001924402444c6bdbb610182207dea\copy_w_viewer_manifest.rule" завершила работу с кодом 1. [C:\fs\firestorm-FPV\build-vc180-64\newview\copy_w_viewer_manifest.vcxproj]
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\newview\copy_w_viewer_manifest.vcxproj" завершена (целевые объекты по умолчанию) с ошибкой.
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\newview\copy_w_viewer_manifest.vcxproj.metaproj" завершена (целевые объекты по умолчанию) с ошибкой.
+Проект "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (1) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\newview\firestorm-bin.vcxproj.metaproj" (61) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\newview\firestorm-bin.vcxproj.metaproj" (61) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\viewer_components\login\lllogin.vcxproj.metaproj" (62) в узле 1 (целевые объекты по умолчанию).
+Проект "C:\fs\firestorm-FPV\build-vc180-64\viewer_components\login\lllogin.vcxproj.metaproj" (62) выполняет сборку "C:\fs\firestorm-FPV\build-vc180-64\viewer_components\login\lllogin.vcxproj" (63) в узле 1 (целевые объекты по умолчанию).
+PrepareForBuild:
+  Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+InitializeBuildStatus:
+  Создание "lllogin.dir\Release\lllogin.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+  Обращение к "lllogin.dir\Release\lllogin.tlog\unsuccessfulbuild".
+CustomBuild:
+  Для всех выходных данных обновления не требуется.
+ComputeStdModulesCompileInputs:
+  Чтение файла манифеста библиотеки "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\modules.json", который предоставляет данные для библиотеки "microsoft/STL".
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+  Добавление источника модуля "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\modules\std.compat.ixx" из библиотеки "microsoft/STL" для сборки с этим проектом.
+ClCompile:
+  Для всех выходных данных обновления не требуется.
+Lib:
+  Для всех выходных данных обновления не требуется.
+  lllogin.vcxproj -> C:\fs\firestorm-FPV\build-vc180-64\viewer_components\login\Release\lllogin.lib
+FinalizeBuildStatus:
+  Файл "lllogin.dir\Release\lllogin.tlog\unsuccessfulbuild" удаляется.
+  Обращение к "lllogin.dir\Release\lllogin.tlog\lllogin.lastbuildstate".
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\viewer_components\login\lllogin.vcxproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\viewer_components\login\lllogin.vcxproj.metaproj" завершена (целевые объекты по умолчанию).
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\newview\firestorm-bin.vcxproj.metaproj" завершена (целевые объекты по умолчанию) с ошибкой.
+Сборка проекта "C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" завершена (целевые объекты Build) с ошибкой.
+
+Ошибка сборки.
+
+"C:\fs\firestorm-FPV\build-vc180-64\Firestorm.slnx" (целевой объект Build ) (1) ->
+"C:\fs\firestorm-FPV\build-vc180-64\newview\copy_w_viewer_manifest.vcxproj.metaproj" (целевой объект по умолчанию) (59) ->
+"C:\fs\firestorm-FPV\build-vc180-64\newview\copy_w_viewer_manifest.vcxproj" (целевой объект по умолчанию) (60) ->
+(Целевой объект CustomBuild) -> 
+  C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppCommon.targets(254,5): error MSB8066: пользовательская сборка для "C:\fs\firestorm-FPV\build-vc180-64\CMakeFiles\83a3732aa75e2c8d998d52f7a49e4f13\copy_touched.bat.rule;C:\fs\firestorm-FPV\build-vc180-64\CMakeFiles\7f001924402444c6bdbb610182207dea\copy_w_viewer_manifest.rule" завершила работу с кодом 1. [C:\fs\firestorm-FPV\build-vc180-64\newview\copy_w_viewer_manifest.vcxproj]
+
+    Предупреждений: 0
+    Ошибок: 1
+
+FileLogger записал в: C:\fs\firestorm-FPV\build-vc180-64\logs\FirestormBuild_win-64.log
+FileLogger записал в: C:\fs\firestorm-FPV\build-vc180-64\logs\FirestormBuild_win-64.err
+
+Прошло времени 00:00:03.95
+Build failed!
+ERROR: building configuration {'configure': {'command': None, 'options': ['--version', '--platform windows'], 'argument
+s': None, 'filters': None}, 'build': {'command': None, 'options': ['--version', '--platform windows'], 'arguments': Non
+e, 'filters': None}, 'default': False, 'name': 'ReleaseFS_open'} returned 1
+For more information: try re-running your command with --verbose or --debug
